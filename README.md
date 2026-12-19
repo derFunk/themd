@@ -22,6 +22,23 @@ themd README.md
 - [x] TheDraw block and colour fonts
 - [ ] TheDraw outline styles
 
+## Install
+
+macOS and Linux with Homebrew:
+
+```sh
+brew install derFunk/tap/themd
+```
+
+Or download a prebuilt binary for macOS, Linux or Windows from the
+[releases page](https://github.com/derFunk/themd/releases).
+
+From source, with Rust 1.85 or newer:
+
+```sh
+cargo install --git https://github.com/derFunk/themd
+```
+
 ## Usage
 
 | Command | What it does |
