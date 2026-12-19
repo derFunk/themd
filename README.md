@@ -193,7 +193,7 @@ cargo build --release
 
 ##### License
 
-MIT
+MIT, see [LICENSE](LICENSE).
 
 ## Development
 
