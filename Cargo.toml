@@ -39,6 +39,11 @@ unicode-width = "0.2"
 lto = true
 strip = true
 
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"
+
 [lints.rust]
 unsafe_code = "forbid"
 
