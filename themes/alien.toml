@@ -1,0 +1,50 @@
+# themd built-in theme "alien": a flying saucer over green craters. Unset values come from "default".
+
+name = "alien"
+author = "themd"
+description = "Little green men: saucer green, ray-gun purple."
+license = "CC0-1.0"
+
+palette = [
+  "#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+  "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff",
+]
+
+# Green letters with a purple shadow (palette colours as hex digits 0-f).
+[heading.h1]
+fonts = ["bitmap:half:bold:gradient=a2:shadow=5", "bitmap:half:gradient=a2", "bitmap:half:small:gradient=a2", "bitmap:braille"]
+color = "#55ff55"
+
+[heading.h2]
+fonts = ["bitmap:half:gradient=da", "bitmap:half:small:gradient=d5", "bitmap:braille"]
+color = "#ff55ff"
+
+[heading.h3]
+fonts = ["bitmap:half:small:gradient=b3", "bitmap:braille"]
+color = "#55ffff"
+
+[heading.h4]
+color = "#55ff55"
+bold = true
+
+[frame]
+frames = ["alien", "simple"]
+color = "#00aa00"
+
+[styles]
+text = { color = "#aaffaa" }
+strong = { color = "#55ff55", bold = true }
+emphasis = { color = "#ff55ff", italic = true }
+bullet = { color = "#ff55ff" }
+link = { color = "#55ffff", underline = true }
+code = { color = "#ff55ff" }
+code_block = { color = "#aaffaa", bg = "#102010" }
+code_lang = { color = "#55ff55" }
+quote_bar = { color = "#aa00aa" }
+rule = { color = "#00aa00" }
+table_border = { color = "#00aa00" }
+table_header = { color = "#55ff55", bold = true }
+status_bar = { color = "#000000", bg = "#55ff55" }
+
+[symbols]
+bullets = ["◉", "∘", "-"]

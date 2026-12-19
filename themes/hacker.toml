@@ -1,0 +1,59 @@
+# themd built-in theme "hacker": green on black, like an old terminal. Unset values come
+# from "default".
+
+name = "hacker"
+author = "themd"
+description = "Green phosphor terminal in falling digits."
+license = "CC0-1.0"
+
+palette = [
+  "#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+  "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff",
+]
+
+# Hollow letters with a bright green outline, and a dark green shadow.
+[heading.h1]
+fonts = ["bitmap:half:outline=a:hollow:shadow=2", "bitmap:half:outline=a:hollow", "bitmap:half:small:gradient=a2", "bitmap:braille"]
+color = "#55ff55"
+
+[heading.h2]
+fonts = ["bitmap:half:gradient=a2", "bitmap:half:small:gradient=a2", "bitmap:braille"]
+color = "#55ff55"
+
+[heading.h3]
+fonts = ["bitmap:half:small", "bitmap:braille"]
+color = "#00aa00"
+
+[heading.h4]
+color = "#55ff55"
+bold = true
+
+[heading.h5]
+color = "#00aa00"
+bold = true
+
+[heading.h6]
+color = "#00aa00"
+
+[frame]
+frames = ["hacker", "simple"]
+color = "#00aa00"
+
+[styles]
+text = { color = "#00cc00" }
+strong = { color = "#55ff55", bold = true }
+emphasis = { color = "#55ff55", italic = true }
+bullet = { color = "#55ff55" }
+link = { color = "#55ff55", underline = true }
+code = { color = "#ffffff" }
+code_block = { color = "#55ff55", bg = "#002200" }
+code_lang = { color = "#00aa00" }
+quote = { color = "#00aa00" }
+quote_bar = { color = "#00aa00" }
+rule = { color = "#00aa00" }
+table_border = { color = "#00aa00" }
+table_header = { color = "#55ff55", bold = true }
+status_bar = { color = "#000000", bg = "#00aa00" }
+
+[symbols]
+bullets = [">", "-", "·"]

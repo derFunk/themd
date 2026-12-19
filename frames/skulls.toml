@@ -1,0 +1,63 @@
+# Skulls with glowing eyes in the corners, warez-NFO style.
+# Drawn for themd; free to use, change and share (CC0).
+name = "skulls"
+author = "themd"
+license = "CC0-1.0"
+
+art = '''
+▄█████▄             ▄█████▄
+█  █  █▀▀░▒▓██▓▒░▀▀▀█  █  █
+▀█▄▀▄█▀             ▀█▄▀▄█▀
+ █▀█▀█               █▀█▀█ 
+   █                   █   
+   █                   █   
+   ▓                   ▓   
+  ▐█▌                 ▐█▌  
+   ▓                   ▓   
+   █                   █   
+▄█████▄             ▄█████▄
+█  █  █▄▄░▒▓██▓▒░▄▄▄█  █  █
+▀█▄▀▄█▀             ▀█▄▀▄█▀
+ █▀█▀█               █▀█▀█ 
+'''
+fg = '''
+fffffff             fffffff
+f  f  f888777f778888f  f  f
+7f777f7             7f777f7
+ 7 7 7               7 7 7 
+   8                   8   
+   8                   8   
+   7                   7   
+  787                 787  
+   7                   7   
+   8                   8   
+fffffff             fffffff
+f  f  f888777f778888f  f  f
+7f777f7             7f777f7
+ 7 7 7               7 7 7 
+'''
+bg = '''
+                           
+ 44 44               44 44 
+                           
+                           
+                           
+                           
+                           
+                           
+                           
+                           
+                           
+ 44 44               44 44 
+                           
+                           
+'''
+
+left = 7
+right = 7
+top = 4
+bottom = 4
+tile_x = [[7, 9], [17, 20]]
+tile_y = [[4, 10]]
+padding = 2
+min_text_width = 40

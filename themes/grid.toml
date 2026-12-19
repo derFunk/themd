@@ -1,0 +1,50 @@
+# themd built-in theme "grid": glowing neon lines on black, like the inside of a computer. Unset values come from "default".
+
+name = "grid"
+author = "themd"
+description = "Neon grid: glowing cyan lines on black."
+license = "CC0-1.0"
+
+palette = [
+  "#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+  "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff",
+]
+
+# Hollow neon letters: a light cyan outline with a dark blue glow.
+[heading.h1]
+fonts = ["bitmap:half:outline=b:hollow:shadow=1", "bitmap:half:outline=b:hollow", "bitmap:half:small:gradient=fb", "bitmap:braille"]
+color = "#55ffff"
+
+[heading.h2]
+fonts = ["bitmap:half:gradient=fb3", "bitmap:half:small:gradient=fb", "bitmap:braille"]
+color = "#55ffff"
+
+[heading.h3]
+fonts = ["bitmap:half:small:gradient=b3", "bitmap:braille"]
+color = "#00aaaa"
+
+[heading.h4]
+color = "#55ffff"
+bold = true
+
+[frame]
+frames = ["grid", "simple"]
+color = "#00aaaa"
+
+[styles]
+text = { color = "#a0e0e0" }
+strong = { color = "#ffffff", bold = true }
+emphasis = { color = "#55ffff", italic = true }
+bullet = { color = "#55ffff" }
+link = { color = "#ffffff", underline = true }
+code = { color = "#ffffff" }
+code_block = { color = "#55ffff", bg = "#001a20" }
+code_lang = { color = "#00aaaa" }
+quote_bar = { color = "#00aaaa" }
+rule = { color = "#00aaaa" }
+table_border = { color = "#00aaaa" }
+table_header = { color = "#ffffff", bold = true }
+status_bar = { color = "#000000", bg = "#55ffff" }
+
+[symbols]
+bullets = ["▸", "·", "-"]

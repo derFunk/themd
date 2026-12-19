@@ -1,0 +1,35 @@
+# Memphis style: squiggles, triangles and dots in loud colours.
+# Drawn for themd; free to use, change and share (CC0).
+name = "90s"
+author = "themd"
+license = "CC0-1.0"
+
+art = '''
+ ▲   ∿∿   ∿∿   ▪ ◆   ▲  
+▲▲▲ ●   ●    ▲    ∿∿ ▲▲▲
+  ●   ┏━━━━━━━━━━┓   ●  
+   ▪  ┃          ┃  ▪   
+  ∿   ┃          ┃     ●
+  ●   ┗━━━━━━━━━━┛  ◆   
+ ∿∿  ▲   ▪   ∿∿   ▲   ● 
+▪   ▲▲▲    ●     ▲▲▲  ∿∿
+'''
+fg = '''
+ c   be   dd   9 c   e  
+eee e   b    9    bb 999
+  e   ffffffffffff   b  
+   c  f          f  e   
+  b   f          f     e
+  e   ffffffffffff  c   
+ dd  e   e   bb   c   d 
+c   99c    d     cee  ee
+'''
+
+left = 8
+right = 8
+top = 3
+bottom = 3
+tile_x = [[8, 16]]
+tile_y = [[3, 5]]
+padding = 2
+min_text_width = 40

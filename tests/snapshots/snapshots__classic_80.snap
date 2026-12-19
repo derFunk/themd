@@ -1,0 +1,63 @@
+---
+source: tests/snapshots.rs
+expression: "page(theme, width, false, true, false)"
+---
+  _     _                              _
+ | |_  | |__     ___   _ __ ___     __| |
+ | __| | '_ \   / _ \ | '_ ` _ \   / _` |    _____
+ | |_  | | | | |  __/ | | | | | | | (_| |   |_____|
+  \__| |_| |_|  \___| |_| |_| |_|  \__,_|
+  ____                                _
+ / ___|    __ _   _ __ ___    _ __   | |   ___
+ \___ \   / _` | | '_ ` _ \  | '_ \  | |  / _ \
+  ___) | | (_| | | | | | | | | |_) | | | |  __/
+ |____/   \__,_| |_| |_| |_| | .__/  |_|  \___|
+                             |_|
+
+
+A paragraph with bold, italic, code and a link. It is long enough to wrap at
+narrow widths, so the snapshots show how lines break.
+
+
+  _       _         _
+ | |     (_)  ___  | |_   ___
+ | |     | | / __| | __| / __|
+ | |___  | | \__ \ | |_  \__ \
+ |_____| |_| |___/  \__| |___/
+
+
+■ First item
+■ Second item with a longer text that has to wrap onto a second line
+  □ Nested item
+
+1. One
+2. Two
+
+☑ Done
+☐ Not done
+
+
+▄▀▀ ▄▀▄ █▀▄ █▀▀     ▄▀▄ █▀▄ █▀▄     ▄▀▄ █ █ ▄▀▄ ▀█▀ █▀▀ ▄▀▀
+█   █ █ █ █ █▀      █▀█ █ █ █ █     █▄▀ █ █ █ █  █  █▀   ▀▄
+ ▀▀  ▀  ▀▀  ▀▀▀     ▀ ▀ ▀ ▀ ▀▀       ▀▀ ▀▀▀  ▀   ▀  ▀▀▀ ▀▀
+
+
+  rust
+
+  fn main() {
+      println!("hello");
+  }
+
+
+▌ A quote that also wraps when the window is narrow enough for it to wrap.
+
+╔══════════════════╦══════════════════╗
+║ Command          ║     What it does ║
+╠══════════════════╬══════════════════╣
+║ themd FILE.md    ║ Opens the viewer ║
+║ themd -p FILE.md ║        Prints it ║
+╚══════════════════╩══════════════════╝
+
+────────────────────────────────────────────────────────────────────────────────
+
+Umlauts: Größe, Übermaß. Dashes – and quotes “like these”.

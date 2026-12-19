@@ -1,0 +1,56 @@
+[package]
+name = "themd"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Markdown viewer for the terminal with big BBS-style headings and shareable themes"
+license = "MIT"
+readme = "README.md"
+keywords = ["markdown", "terminal", "viewer", "ascii-art", "figlet"]
+categories = ["command-line-utilities"]
+
+[features]
+default = ["tui"]
+# The terminal viewer and the themd binary. Without it the library has no terminal code
+# and builds for WebAssembly (cargo build --lib --no-default-features --target wasm32-unknown-unknown).
+tui = ["dep:clap", "ratatui/crossterm"]
+
+[[bin]]
+name = "themd"
+path = "src/main.rs"
+required-features = ["tui"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.5", features = ["derive", "env"], optional = true }
+figlet-rs = "0.1.5"
+flate2 = "1"
+font8x8 = "0.3"
+pulldown-cmark = { version = "0.12", default-features = false }
+ratatui = { version = "0.29", default-features = false }
+serde = { version = "1", features = ["derive"] }
+tar = { version = "0.4", default-features = false }
+toml = "0.8"
+unicode-width = "0.2"
+
+[profile.release]
+lto = true
+strip = true
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Style flags (bold, italic, …) are plain bools on purpose.
+struct_excessive_bools = "allow"
+# A binary with anyhow errors: these docs would only say "returns an error".
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+module_name_repetitions = "allow"
+
+[dev-dependencies]
+insta = "1"
+proptest = "1"
+tempfile = "3"

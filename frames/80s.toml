@@ -1,0 +1,37 @@
+# Synthwave: a striped sunset, a palm tree and a neon grid floor.
+# Drawn for themd; free to use, change and share (CC0).
+name = "80s"
+author = "themd"
+license = "CC0-1.0"
+
+art = '''
+   ▄▄▄    ✦        ▄▄▄▄▄  
+  ▀▀▀▀▀       ·   ▀ ▄█▄ ▀ 
+ ▀▀▀▀▀▀▀   ·         █    
+━━━━━━━━┳━━━━━━━━┳━━━┻━━━━
+        ┃        ┃        
+   ·    ┃        ┃    ·   
+━━━━━━━━┻━━━━━━━━┻━━━━━━━━
+ ╱──╱───────┼────────╲──╲ 
+╱──╱────────┼─────────╲──╲
+'''
+fg = '''
+   eee    b        aaaaa  
+  ccccc       b   a a6a a 
+ ddddddd   b         6    
+ddddddddddddddddddddd6dddd
+        d        d        
+   b    d        d    b   
+dddddddddddddddddddddddddd
+ 555555555555555555555555 
+55555555555555555555555555
+'''
+
+left = 9
+right = 9
+top = 4
+bottom = 3
+tile_x = [[9, 17]]
+tile_y = [[4, 6]]
+padding = 2
+min_text_width = 40

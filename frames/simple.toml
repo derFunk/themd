@@ -1,0 +1,20 @@
+# A plain double-line box.
+# Drawn for themd; free to use, change and share (CC0).
+name = "simple"
+author = "themd"
+license = "CC0-1.0"
+
+art = '''
+╔══╗
+║  ║
+╚══╝
+'''
+
+left = 1
+right = 1
+top = 1
+bottom = 1
+tile_x = [[1, 3]]
+tile_y = [[1, 2]]
+padding = 1
+min_text_width = 20

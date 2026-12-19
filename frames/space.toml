@@ -1,0 +1,35 @@
+# Outer space: a ringed planet, a rocket, an astronaut and stars.
+# Drawn for themd; free to use, change and share (CC0).
+name = "space"
+author = "themd"
+license = "CC0-1.0"
+
+art = '''
+  ▄██▄   ·    ✦  ✦  ▲   
+━━████━━    ✧      ▐█▌  
+  ▀██▀ ┌────────┐  ▟▀▙  
+ ·     │        │  ✦    
+     ✧ │        │     · 
+  ▄▄▄  └────────┘  ·  ✦ 
+ ▐█▀█▌ ·  ·   ✧   ✧  ▄▄ 
+  █ █   ✦    ·   ·   ▀▀ 
+'''
+fg = '''
+  dddd   8    f  f  c   
+eeddddee    b      fff  
+  dddd 9999999999  777  
+ 8     9        9  f    
+     b 9        9     8 
+  fff  9999999999  8  f 
+ ffbff 8  8   b   b  77 
+  f f   f    8   8   77 
+'''
+
+left = 8
+right = 8
+top = 3
+bottom = 3
+tile_x = [[8, 16]]
+tile_y = [[3, 5]]
+padding = 2
+min_text_width = 40

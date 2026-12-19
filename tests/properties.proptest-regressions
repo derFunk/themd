@@ -1,0 +1,11 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc ca91ef6a7d32c634a7cd897f37cf518905b39a139e60192f0cda781bfddce87e # shrinks to src = "\t日本語", width = 1, theme_index = 0, framed = false, ascii = false
+cc 2b1f6160be82074693eae44fab74cf732d347bcc87267ed1b2806a57f849055b # shrinks to src = "A00aaaAaa日本語```\n---\n", width = 1, theme_index = 0, framed = false, ascii = true
+cc 92d76bd55023212beb620a8d0fc8e64fb5e40a515748dd2465c8e6d5de57d15e # shrinks to src = "1. ", width = 1, theme_index = 0, framed = false, ascii = false
+cc 2c4d15fa49b7fefbb047d39b660fcb1173a6d242523b76b2a5d30f33e078ba98 # shrinks to src = "| a | b |\n|---|--:|\n[link](https://example.com)\t- - - ## - - - ", width = 13, theme_index = 0, framed = false, ascii = false
+cc 7eb30ed66257d8847661d6bb60f79509822a8642c9bc9b35dc1514fde9cc5f4f # shrinks to src = "\n- *\t1. - [x] ", width = 10, theme_index = 0, framed = false, ascii = true

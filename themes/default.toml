@@ -1,0 +1,117 @@
+# themd built-in theme "default" (made for dark terminal backgrounds).
+#
+# To make your own theme, create ~/.config/themd/themes/<name>.toml and run
+# `themd --theme <name> FILE.md`. A theme only needs the values it changes:
+# everything else comes from this file, or from the theme named in `extends`.
+
+name = "default"
+author = "derFunk"
+max_width = 100   # widest the text gets in the viewer; 0 = full terminal width
+margin = 2        # empty columns left and right in the viewer
+
+# The 16 DOS colours that TheDraw colour fonts use, in DOS order: black, blue,
+# green, cyan, red, magenta, brown, light gray, dark gray, light blue, light green,
+# light cyan, light red, light magenta, yellow, white. Colour names follow the
+# terminal's own colour scheme (and work in 16-colour terminals); "#rrggbb" values
+# look the same everywhere.
+palette = [
+  "black", "blue", "green", "cyan", "red", "magenta", "yellow", "gray",
+  "dark_gray", "light_blue", "light_green", "light_cyan", "light_red", "light_magenta", "light_yellow", "white",
+]
+
+# Headings
+# --------
+# `fonts` is a fallback chain: themd uses the first font that can draw the whole
+# heading within the width, and plain styled text when none can.
+#
+#   bitmap:half  bitmap:quadrant  bitmap:braille  bitmap:full   (add :bold)
+#   bitmap:half:small   (a 3x5 font, three rows high; braille is two rows, but many
+#                        terminals leave a gap between the two)
+#   colour effects, palette colours as hex digits: bitmap:half:gradient=ecd5 (top to
+#   bottom), :rainbow=cebad9 (per letter), :outline=a, :hollow, :shadow=1
+#   figlet  or  figlet:standard  or  figlet:path/to/font.flf    (relative to the theme file)
+#   tdf:path/to/fonts.tdf   tdf:fonts.tdf#2   tdf:fonts.tdf#Name   (TheDraw fonts; a file
+#                           can hold several, picked by number from 0 or by name)
+#   tdf:builtin             (a sample colour font that comes with themd)
+#
+# Other keys: align = "left" | "center" | "right", uppercase = true,
+# space_before = 1, space_after = 1 (extra empty lines around the heading),
+# font_colors = false (paint colour fonts in `color` instead of their own colours),
+# and the style keys below (color, bg, bold, italic, underline, strike, dim).
+
+[heading.h1]
+fonts = ["bitmap:half:bold", "bitmap:half", "bitmap:half:small", "bitmap:braille"]
+color = "light_cyan"
+space_before = 1   # empty lines above, on top of the usual one
+space_after = 1
+
+[heading.h2]
+fonts = ["bitmap:half", "bitmap:half:small", "bitmap:braille"]
+color = "light_magenta"
+space_before = 1
+space_after = 1
+
+[heading.h3]
+fonts = ["bitmap:half:small", "bitmap:braille"]
+color = "light_yellow"
+space_before = 1
+space_after = 1
+
+[heading.h4]
+color = "light_green"
+bold = true
+underline = true
+
+[heading.h5]
+color = "light_green"
+bold = true
+
+[heading.h6]
+color = "green"
+italic = true
+
+# Styles
+# ------
+# Colours: black, red, green, yellow, blue, magenta, cyan, gray, dark_gray,
+# light_red, light_green, light_yellow, light_blue, light_magenta, light_cyan,
+# white, reset; or "#rrggbb"; or a 256-colour index "0".."255".
+
+# A decorative frame around the document. The default theme has none; see themes/bbs.toml.
+# frames = ["skulls", "ivy", "simple"] or paths to frame .toml files, tried in order.
+[frame]
+frames = []
+
+# Room inside code blocks: empty columns left and right, empty rows above and below.
+[code]
+padding = 2
+padding_y = 1
+
+[styles]
+text = {}
+strong = { bold = true, color = "white" }
+emphasis = { italic = true }
+strike = { strike = true, color = "dark_gray" }
+code = { color = "light_yellow", bg = "236" }
+link = { color = "light_blue", underline = true }
+quote = { color = "gray", italic = true }
+quote_bar = { color = "dark_gray" }
+code_block = { color = "white", bg = "235" }
+code_lang = { color = "dark_gray", italic = true }
+bullet = { color = "light_cyan" }
+rule = { color = "dark_gray" }
+table_border = { color = "dark_gray" }
+table_header = { color = "light_cyan", bold = true }
+status_bar = { color = "black", bg = "cyan" }
+
+# Symbols
+# -------
+# Replaced with plain ASCII when the terminal isn't UTF-8 or with --ascii.
+
+[symbols]
+bullets = ["•", "◦", "▪"]   # one per nesting level, repeating
+quote_bar = "▌"
+rule = "─"
+task_done = "☑"
+task_open = "☐"
+ellipsis = "…"
+table_border = "rounded"    # single, rounded, double, heavy, ascii

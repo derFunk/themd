@@ -1,0 +1,49 @@
+# themd built-in theme "90s": Memphis style squiggles, triangles and dots. Unset values come from "default".
+
+name = "90s"
+author = "themd"
+description = "Memphis style: loud pink, yellow and cyan on black."
+license = "CC0-1.0"
+
+palette = [
+  "#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+  "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff",
+]
+
+# A different loud colour for each letter, with a grey shadow.
+[heading.h1]
+fonts = ["bitmap:half:bold:rainbow=debc9:shadow=8", "bitmap:half:rainbow=debc9", "bitmap:half:small:rainbow=debc", "bitmap:braille"]
+color = "#ff55ff"
+
+[heading.h2]
+fonts = ["bitmap:half:rainbow=ebd", "bitmap:half:small:rainbow=ebd", "bitmap:braille"]
+color = "#ffff55"
+
+[heading.h3]
+fonts = ["bitmap:half:small:rainbow=bd", "bitmap:braille"]
+color = "#55ffff"
+
+[heading.h4]
+color = "#ff55ff"
+bold = true
+
+[frame]
+frames = ["90s", "simple"]
+color = "#ffffff"
+
+[styles]
+strong = { color = "#ffff55", bold = true }
+emphasis = { color = "#ff55ff", italic = true }
+bullet = { color = "#ff55ff" }
+link = { color = "#55ffff", underline = true }
+code = { color = "#000000", bg = "#ffff55" }
+code_block = { color = "#ffffff", bg = "#202020" }
+code_lang = { color = "#ff55ff" }
+quote_bar = { color = "#ffff55" }
+rule = { color = "#55ffff" }
+table_border = { color = "#ff55ff" }
+table_header = { color = "#ffff55", bold = true }
+status_bar = { color = "#000000", bg = "#ff55ff" }
+
+[symbols]
+bullets = ["▲", "●", "-"]

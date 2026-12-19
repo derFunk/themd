@@ -1,0 +1,49 @@
+# themd built-in theme "disco": a mirror ball, spotlights and a rainbow dance floor. Unset values come from "default".
+
+name = "disco"
+author = "themd"
+description = "Saturday night: mirror ball silver, spotlight gold, rainbow floor."
+license = "CC0-1.0"
+
+palette = [
+  "#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+  "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff",
+]
+
+# Rainbow letters with a purple shadow.
+[heading.h1]
+fonts = ["bitmap:half:bold:rainbow=cebad9:shadow=5", "bitmap:half:rainbow=cebad9", "bitmap:half:small:rainbow=cebad9", "bitmap:braille"]
+color = "#ff55ff"
+
+[heading.h2]
+fonts = ["bitmap:half:gradient=f7", "bitmap:half:small:gradient=f7", "bitmap:braille"]
+color = "#ffffff"
+
+[heading.h3]
+fonts = ["bitmap:half:small:gradient=e6", "bitmap:braille"]
+color = "#ffff55"
+
+[heading.h4]
+color = "#ff55ff"
+bold = true
+
+[frame]
+frames = ["disco", "simple"]
+color = "#ff55ff"
+
+[styles]
+strong = { color = "#ffff55", bold = true }
+emphasis = { color = "#ff55ff", italic = true }
+bullet = { color = "#ffff55" }
+link = { color = "#55ffff", underline = true }
+code = { color = "#ff55ff" }
+code_block = { color = "#ffffff", bg = "#2a0a2a" }
+code_lang = { color = "#ffff55" }
+quote_bar = { color = "#ff55ff" }
+rule = { color = "#ffff55" }
+table_border = { color = "#aa00aa" }
+table_header = { color = "#ffff55", bold = true }
+status_bar = { color = "#ffffff", bg = "#aa00aa" }
+
+[symbols]
+bullets = ["♪", "♫", "-"]

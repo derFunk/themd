@@ -1,0 +1,37 @@
+# Lost temple: a step pyramid, an Inca sun, gold step bands and hanging vines.
+# Drawn for themd; free to use, change and share (CC0).
+name = "jungle"
+author = "themd"
+license = "CC0-1.0"
+
+art = '''
+   ▄▄     ▄██▄   ▝▄▄▄▄▘ 
+  ▄██▄  ▄██▀▀██▄ ▐█▀▀█▌ 
+ ▄█▀▀█▄┏━━━━━━━━┓▝▀▀▀▀▘ 
+   ╿♣  ┃        ┃  ♣(   
+   │   ┃        ┃   )   
+  ♣│   ┃        ┃   (♣  
+  ♣│   ┗━━━━━━━━┛   ♣   
+ ▄▄██▄  ▀██▄▄██▀  ▄▄█▄  
+▀▀▀▀▀▀▀▀  ▀██▀  ▀▀▀▀▀▀▀▀
+'''
+fg = '''
+   77     6666   eeeeee 
+  7777  66666666 eeeeee 
+ 8888886666666666eeeeee 
+   aa  6        6  aa   
+   2   6        6   2   
+  a2   6        6   aa  
+  a2   6666666666   a   
+ aaaaa  66666666  aaaa  
+22222222  6666  22222222
+'''
+
+left = 8
+right = 8
+top = 3
+bottom = 3
+tile_x = [[8, 16]]
+tile_y = [[3, 6]]
+padding = 2
+min_text_width = 40
