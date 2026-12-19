@@ -1,0 +1,50 @@
+# themd built-in theme "jungle": a lost temple overgrown with vines. Unset values come from "default".
+
+name = "jungle"
+author = "themd"
+description = "Lost temple: Inca gold, jungle green and old stone."
+license = "CC0-1.0"
+
+palette = [
+  "#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+  "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff",
+]
+
+# Temple gold with a jungle-green shadow.
+[heading.h1]
+fonts = ["bitmap:half:bold:gradient=e66:shadow=2", "bitmap:half:gradient=e6", "bitmap:half:small:gradient=e6", "bitmap:braille"]
+color = "#ffff55"
+
+[heading.h2]
+fonts = ["bitmap:half:gradient=a2", "bitmap:half:small:gradient=a2", "bitmap:braille"]
+color = "#55ff55"
+
+[heading.h3]
+fonts = ["bitmap:half:small:gradient=7", "bitmap:braille"]
+color = "#aaaaaa"
+
+[heading.h4]
+color = "#ffff55"
+bold = true
+
+[frame]
+frames = ["jungle", "simple"]
+color = "#aa5500"
+
+[styles]
+text = { color = "#c8d8b0" }
+strong = { color = "#ffff55", bold = true }
+emphasis = { color = "#55ff55", italic = true }
+bullet = { color = "#55ff55" }
+link = { color = "#ffff55", underline = true }
+code = { color = "#ffff55" }
+code_block = { color = "#c8d8b0", bg = "#0f1f0f" }
+code_lang = { color = "#aa5500" }
+quote_bar = { color = "#00aa00" }
+rule = { color = "#aa5500" }
+table_border = { color = "#aa5500" }
+table_header = { color = "#ffff55", bold = true }
+status_bar = { color = "#ffff55", bg = "#004000" }
+
+[symbols]
+bullets = ["♣", "·", "-"]

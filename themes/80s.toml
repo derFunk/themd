@@ -1,0 +1,50 @@
+# themd built-in theme "80s": a synthwave sunset, neon pink and cyan. Unset values come
+# from "default".
+
+name = "80s"
+author = "themd"
+description = "Synthwave sunset, neon pink and cyan, a grid to the horizon."
+license = "CC0-1.0"
+
+palette = [
+  "#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+  "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff",
+]
+
+# Sunset gradient: yellow, light red, light magenta, magenta from top to bottom.
+[heading.h1]
+fonts = ["bitmap:half:bold:gradient=ecd5", "bitmap:half:gradient=ecd", "bitmap:half:small:gradient=ed", "bitmap:braille"]
+color = "#ff55ff"
+
+[heading.h2]
+fonts = ["bitmap:half:outline=d:hollow", "bitmap:half:small:gradient=b9", "bitmap:braille"]
+color = "#55ffff"
+
+[heading.h3]
+fonts = ["bitmap:half:small:gradient=b9", "bitmap:braille"]
+color = "#55ffff"
+
+[heading.h4]
+color = "#ff55ff"
+bold = true
+
+[frame]
+frames = ["80s", "simple"]
+color = "#ff55ff"
+
+[styles]
+strong = { color = "#ffff55", bold = true }
+emphasis = { color = "#ff55ff", italic = true }
+bullet = { color = "#ff55ff" }
+link = { color = "#55ffff", underline = true }
+code = { color = "#55ffff" }
+code_block = { color = "#ffaaff", bg = "#2a0040" }
+code_lang = { color = "#ff55ff" }
+quote_bar = { color = "#ff55ff" }
+rule = { color = "#ff55ff" }
+table_border = { color = "#aa00aa" }
+table_header = { color = "#55ffff", bold = true }
+status_bar = { color = "#ffffff", bg = "#aa00aa" }
+
+[symbols]
+bullets = ["▶", "▸", "-"]

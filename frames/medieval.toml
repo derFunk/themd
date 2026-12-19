@@ -1,0 +1,37 @@
+# Castle walls, a shield, a sword along the side and a knight's helmet.
+# Drawn for themd; free to use, change and share (CC0).
+name = "medieval"
+author = "themd"
+license = "CC0-1.0"
+
+art = '''
+█▀▀█▀▀█▄▄  ▄▄     ▐▶  
+█▄▄█▄▄███▄▄██▄▄ ▄▄█▄▄ 
+ ▀▄█▄▀ █▀██▀███ █▐▀▌█ 
+   ▀  ╔════════╗█████ 
+   │  ║        ║      
+   │  ║        ║      
+  ━╋━ ╚════════╝ ▄▄▄  
+   █      ✠     ▐█═█▌ 
+   ●            ▀▀▀▀▀ 
+'''
+fg = '''
+eccecce77  77     7c  
+eccecce77777777 77777 
+ eeeee 88888888 78787 
+   e  eeeeeeeeee77777 
+   f  e        e      
+   f  e        e      
+  eee eeeeeeeeee 777  
+   6      e     77e77 
+   e            77777 
+'''
+
+left = 7
+right = 7
+top = 4
+bottom = 3
+tile_x = [[7, 15]]
+tile_y = [[4, 6]]
+padding = 2
+min_text_width = 40

@@ -1,0 +1,51 @@
+# themd built-in theme "space": planets, a rocket and stars around the page, headings
+# lit from above. Unset values come from "default".
+
+name = "space"
+author = "themd"
+description = "Outer space: deep blue, starlight and a ringed planet."
+license = "CC0-1.0"
+
+palette = [
+  "#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+  "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff",
+]
+
+# Colour effects on bitmap fonts use palette numbers as hex digits (0-f):
+# gradient=fb9 runs white, light cyan, light blue from top to bottom; shadow=1 drops a
+# dark blue shadow.
+[heading.h1]
+fonts = ["bitmap:half:bold:gradient=fb91:shadow=1", "bitmap:half:gradient=fb9", "bitmap:half:small:gradient=fb", "bitmap:braille"]
+color = "#55ffff"
+
+[heading.h2]
+fonts = ["bitmap:half:gradient=db", "bitmap:half:small:gradient=db", "bitmap:braille"]
+color = "#ff55ff"
+
+[heading.h3]
+fonts = ["bitmap:half:small:gradient=e6", "bitmap:braille"]
+color = "#ffff55"
+
+[heading.h4]
+color = "#55ffff"
+bold = true
+
+[frame]
+frames = ["space", "simple"]
+color = "#5555ff"
+
+[styles]
+text = { color = "#aaaaaa" }
+strong = { color = "#ffffff", bold = true }
+bullet = { color = "#ffff55" }
+link = { color = "#55ffff", underline = true }
+code = { color = "#ff55ff" }
+code_block = { color = "#aaaaaa", bg = "#000040" }
+quote_bar = { color = "#5555ff" }
+rule = { color = "#5555ff" }
+table_border = { color = "#5555ff" }
+table_header = { color = "#ffffff", bold = true }
+status_bar = { color = "#ffffff", bg = "#000080" }
+
+[symbols]
+bullets = ["✦", "·", "-"]

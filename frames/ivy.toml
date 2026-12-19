@@ -1,0 +1,35 @@
+# Ivy vines with leaves.
+# Drawn for themd; free to use, change and share (CC0).
+name = "ivy"
+author = "themd"
+license = "CC0-1.0"
+
+art = '''
+ ♣ ,─♣────────────────────♣─, ♣ 
+♣)♣'                        '♣(♣
+ (                            ) 
+ )♣                          ♣( 
+ (                            ) 
+ )                            ( 
+♣(♣.                        .♣)♣
+ ♣ '─♣────────────────────♣─' ♣ 
+'''
+fg = '''
+ a 66a66666666666666666666a66 2 
+a626                        626a
+ 6                            6 
+ 6a                          a6 
+ 6                            6 
+ 6                            6 
+26a6                        6a6a
+ a 66266666666666666666666266 a 
+'''
+
+left = 6
+right = 6
+top = 2
+bottom = 2
+tile_x = [[6, 26]]
+tile_y = [[2, 6]]
+padding = 1
+min_text_width = 40

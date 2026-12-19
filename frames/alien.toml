@@ -1,0 +1,35 @@
+# Little green men: a flying saucer, an alien head and a crater landscape.
+# Drawn for themd; free to use, change and share (CC0).
+name = "alien"
+author = "themd"
+license = "CC0-1.0"
+
+art = '''
+   ▄▄▄     ∘   °   ▄███▄  
+ ▄█████▄ °    ∘   ▐▀▄█▄▀▌ 
+ ▀•▀•▀•▀╔════════╗ ▀▄█▄▀  
+        ║        ║   °    
+   ∘    ║        ║        
+        ╚════════╝    ╻   
+ ▄▀▀▄  ▄▄   ▄▄   ▄▄  ▐█▌  
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+'''
+fg = '''
+   bbb     d   d   aaaaa  
+ 7777777 d    d   aaaaaaa 
+ 7e7e7e7aaaaaaaaaa aaaaa  
+        a        a   d    
+   d    a        a        
+        aaaaaaaaaa    8   
+ 8888  88   88   88  ddd  
+88888888888888888888888888
+'''
+
+left = 9
+right = 9
+top = 3
+bottom = 3
+tile_x = [[9, 17]]
+tile_y = [[3, 5]]
+padding = 2
+min_text_width = 40

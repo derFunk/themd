@@ -1,0 +1,35 @@
+# A haunted night: sheet ghosts, bats, the moon, a tombstone and a pumpkin.
+# Drawn for themd; free to use, change and share (CC0).
+name = "ghosts"
+author = "themd"
+license = "CC0-1.0"
+
+art = '''
+ ▄███▄             ▄▀▀  
+ █▄█▄█   ▀▄▀      █     
+ █▀█▀█┌────────┐   ▀▄▄  
+      │        │        
+      │        │   ▀▄▀  
+  ▄▄▄ └────────┘   ▐    
+ ▐RIP▌ ▲ ▲ ▲ ▲   █▼█▼█  
+▄▟███▙▄█▄█▄█▄█▄  ▀▀▀▀▀  
+'''
+fg = '''
+ fffff             eee  
+ fffff   555      e     
+ fffffdddddddddd   eee  
+      d        d        
+      d        d   555  
+  777 dddddddddd   2    
+ 78887 8 8 8 8   6e6e6  
+777777788888888  66666  
+'''
+
+left = 7
+right = 9
+top = 3
+bottom = 3
+tile_x = [[7, 15]]
+tile_y = [[3, 5]]
+padding = 2
+min_text_width = 40

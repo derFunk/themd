@@ -1,0 +1,35 @@
+# A green terminal window in falling digits.
+# Drawn for themd; free to use, change and share (CC0).
+name = "hacker"
+author = "themd"
+license = "CC0-1.0"
+
+art = '''
+1 0  1   0  1   0  1  01  0  1 0 1
+0 ╔═╡ ~/themd ╞═════════╡▒▓█╞══╗ 1
+1 ║                            ║ 0
+  ║                            ║  
+0 ║                            ║ 1
+1 ║                            ║ 1
+1 ╚═════════════════════╡ >_ ╞═╝ 0
+0 1 0 1   1  0 1  0 1   0  1 0 1 0
+'''
+fg = '''
+a 2  a   2  2   2  2  2a  2  2 2 a
+2 aaa fffffff aaaaaaaaaaa2aaaaaa 2
+a a                            a 2
+  a                            a  
+2 a                            a 2
+a a                            a a
+2 aaaaaaaaaaaaaaaaaaaaaaa ff aaa 2
+a a 2 2   a  2 a  2 a   2  a 2 2 2
+'''
+
+left = 3
+right = 3
+top = 2
+bottom = 2
+tile_x = [[15, 23]]
+tile_y = [[2, 6]]
+padding = 2
+min_text_width = 40

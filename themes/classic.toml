@@ -1,0 +1,33 @@
+# themd built-in theme "classic": FIGlet headings and DOS colours.
+# Everything not set here comes from the "default" theme.
+
+name = "classic"
+author = "derFunk"
+
+# The VGA text-mode palette (used by colour fonts).
+palette = [
+  "#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+  "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff",
+]
+
+[heading.h1]
+fonts = ["figlet:standard", "bitmap:half:small", "bitmap:braille"]
+color = "light_red"
+
+[heading.h2]
+fonts = ["figlet:standard", "bitmap:half:small", "bitmap:braille"]
+color = "light_yellow"
+
+[heading.h3]
+fonts = ["bitmap:half:small", "bitmap:braille"]
+color = "light_green"
+
+[styles]
+bullet = { color = "light_red" }
+table_border = { color = "blue" }
+table_header = { color = "light_yellow", bold = true }
+status_bar = { color = "white", bg = "blue" }
+
+[symbols]
+bullets = ["■", "□", "·"]
+table_border = "double"

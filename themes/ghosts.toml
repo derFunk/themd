@@ -1,0 +1,51 @@
+# themd built-in theme "ghosts": a haunted night with sheet ghosts, bats and a pumpkin. Unset values come from "default".
+
+name = "ghosts"
+author = "themd"
+description = "Haunted night: ghostly white, purple dusk and pumpkin orange."
+license = "CC0-1.0"
+
+palette = [
+  "#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+  "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff",
+]
+
+# Pale ghost letters with a purple shadow.
+[heading.h1]
+fonts = ["bitmap:half:bold:gradient=f7:shadow=5", "bitmap:half:gradient=f7", "bitmap:half:small:gradient=f7", "bitmap:braille"]
+color = "#ffffff"
+
+[heading.h2]
+fonts = ["bitmap:half:gradient=e6", "bitmap:half:small:gradient=e6", "bitmap:braille"]
+color = "#ffaa00"
+
+[heading.h3]
+fonts = ["bitmap:half:small:gradient=d5", "bitmap:braille"]
+color = "#ff55ff"
+
+[heading.h4]
+color = "#ffffff"
+bold = true
+
+[frame]
+frames = ["ghosts", "simple"]
+color = "#aa00aa"
+
+[styles]
+text = { color = "#c8b8e8" }
+strong = { color = "#ffffff", bold = true }
+emphasis = { color = "#ffaa00", italic = true }
+bullet = { color = "#ffaa00" }
+link = { color = "#ff55ff", underline = true }
+code = { color = "#ffaa00" }
+code_block = { color = "#e0d0ff", bg = "#1a0f2a" }
+code_lang = { color = "#aa00aa" }
+quote = { color = "#aaaaaa", italic = true }
+quote_bar = { color = "#aa00aa" }
+rule = { color = "#aa00aa" }
+table_border = { color = "#aa00aa" }
+table_header = { color = "#ffaa00", bold = true }
+status_bar = { color = "#ffffff", bg = "#550055" }
+
+[symbols]
+bullets = ["◆", "·", "-"]

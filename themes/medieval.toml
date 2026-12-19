@@ -1,0 +1,51 @@
+# themd built-in theme "medieval": castle walls, a shield and a sword, gold on parchment brown. Unset values come from "default".
+
+name = "medieval"
+author = "themd"
+description = "Knights and castles: gold, stone grey and heraldic red."
+license = "CC0-1.0"
+
+palette = [
+  "#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+  "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff",
+]
+
+# Gold letters carved in stone: a gold gradient with a grey shadow.
+[heading.h1]
+fonts = ["bitmap:half:bold:gradient=ee6:shadow=8", "bitmap:half:gradient=e6", "bitmap:half:small:gradient=e6", "bitmap:braille"]
+color = "#ffff55"
+
+[heading.h2]
+fonts = ["bitmap:half:gradient=c4", "bitmap:half:small:gradient=c4", "bitmap:braille"]
+color = "#ff5555"
+
+[heading.h3]
+fonts = ["bitmap:half:small:gradient=7", "bitmap:half:small", "bitmap:braille"]
+color = "#aaaaaa"
+
+[heading.h4]
+color = "#ffff55"
+bold = true
+
+[frame]
+frames = ["medieval", "simple"]
+color = "#aa5500"
+
+[styles]
+text = { color = "#d7c9a0" }
+strong = { color = "#ffff55", bold = true }
+emphasis = { color = "#ff5555", italic = true }
+bullet = { color = "#ffff55" }
+link = { color = "#ff5555", underline = true }
+code = { color = "#ffff55" }
+code_block = { color = "#d7c9a0", bg = "#2a1d0e" }
+code_lang = { color = "#aa5500" }
+quote = { color = "#aaaaaa", italic = true }
+quote_bar = { color = "#aa5500" }
+rule = { color = "#aa5500" }
+table_border = { color = "#aa5500" }
+table_header = { color = "#ffff55", bold = true }
+status_bar = { color = "#ffff55", bg = "#550000" }
+
+[symbols]
+bullets = ["✠", "†", "-"]

@@ -1,0 +1,44 @@
+# themd built-in theme "bbs": a TheDraw colour font for the big headings and the
+# exact VGA colours, like a 90s BBS login screen. Unset values come from "default".
+
+name = "bbs"
+author = "derFunk"
+
+# The VGA text-mode palette, so colour fonts look the same in every terminal.
+palette = [
+  "#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+  "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff",
+]
+
+# Put your own TheDraw font first, e.g. "tdf:fonts/MYFONT.TDF#0" (relative to this file).
+[heading.h1]
+fonts = ["tdf:builtin", "bitmap:half:small", "bitmap:braille"]
+
+[heading.h2]
+fonts = ["tdf:builtin", "bitmap:half:small", "bitmap:braille"]
+font_colors = false   # one colour, from `color`
+color = "#ff55ff"
+
+[heading.h3]
+fonts = ["bitmap:half:small", "bitmap:braille"]
+color = "#ffff55"
+
+[styles]
+bullet = { color = "#55ffff" }
+link = { color = "#5555ff", underline = true }
+table_border = { color = "#0000aa" }
+table_header = { color = "#ffff55", bold = true }
+status_bar = { color = "#ffffff", bg = "#0000aa" }
+
+[symbols]
+bullets = ["■", "·", "-"]
+table_border = "double"
+
+# A frame around the document, like the borders of FILE_ID.DIZ files. Frames are tried
+# in order: the first that fits the window wins. "none" (or the end of the list) means no
+# frame. Built-in frames: skulls, ivy, simple, or any built-in theme name (space, 80s, ...); or a path to your own
+# frame .toml.
+# Switch it off with --no-frame, THEMD_NO_FRAME=1, or F in the viewer.
+[frame]
+frames = ["skulls", "simple"]
+color = "light_gray"

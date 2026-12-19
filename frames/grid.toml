@@ -1,0 +1,33 @@
+# Neon grid: nested glowing lines, like the inside of a computer.
+# Drawn for themd; free to use, change and share (CC0).
+name = "grid"
+author = "themd"
+license = "CC0-1.0"
+
+art = '''
+┏━━━━━━━━━━━━━━━━━━┓
+┃ ┏━━━━━━━━━━━━━━┓ ┃
+┃ ┃ ┏━━━━━━━━━━┓ ┃ ┃
+┃ ┃ ┃          ┃ ┃ ┃
+┃ ┃ ┗━━━━━━━━━━┛ ┃ ┃
+┃ ┗━━━━━━━━━━━━━━┛ ┃
+┗━━━━━━━━━━━━━━━━━━┛
+'''
+fg = '''
+11111111111111111111
+1 3333333333333333 1
+1 3 bbbbbbbbbbbb 3 1
+1 3 b          b 3 1
+1 3 bbbbbbbbbbbb 3 1
+1 3333333333333333 1
+11111111111111111111
+'''
+
+left = 6
+right = 6
+top = 3
+bottom = 3
+tile_x = [[6, 14]]
+tile_y = [[3, 4]]
+padding = 2
+min_text_width = 40
