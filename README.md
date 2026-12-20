@@ -1,29 +1,49 @@
 # themd
 
-A Markdown viewer for the terminal that draws headings in **big BBS-style fonts**,
-the way login screens looked on bulletin board systems in the 90s.
+[![Release](https://github.com/derFunk/themd/actions/workflows/release.yml/badge.svg)](https://github.com/derFunk/themd/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/derFunk/themd?sort=semver)](https://github.com/derFunk/themd/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/derFunk/themd/total)](https://github.com/derFunk/themd/releases)
+[![Homebrew](https://img.shields.io/badge/homebrew-derFunk%2Ftap-FBB040?logo=homebrew&logoColor=white)](https://github.com/derFunk/homebrew-tap)
+[![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)](https://github.com/derFunk/themd/releases/latest)
+[![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange?logo=rust)](https://www.rust-lang.org)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Website](https://img.shields.io/badge/web-themd.sh-black)](https://themd.sh)
+
+A Markdown viewer for the terminal that draws headings in big BBS-style fonts, the way
+login screens looked on bulletin board systems in the 90s.
 
 ```sh
 themd README.md
 ```
 
-## Features
+<p align="center">
+  <img src="docs/screenshots/demo-bbs.png" width="640" alt="themd showing a document with the bbs theme: big colour headings, a skull frame, a list, a code block and a table">
+</p>
 
-- Renders Markdown without the markup: no `#`, `**` or backticks on screen
-- Big headings in TheDraw fonts (`.TDF`, with their colours), FIGlet fonts, or
-  *bitmap fonts* drawn with block characters
-- Themes in TOML that you can share, with fallback chains for fonts
-- Decorative frames around the document, like the ANSI borders of FILE_ID.DIZ files
-- Works over SSH: it only writes text and ANSI colour codes
-- Plain ASCII mode for terminals without UTF-8
-  - automatic when the locale is not UTF-8
-  - or with `--ascii`
-- [x] Tables, task lists, quotes and code blocks
-- [x] Mermaid diagrams as line art (flowchart, sequence, class and state)
-- [x] A default theme of your own (`--set-default`)
-- [x] TheDraw block and colour fonts
-- [x] TheDraw outline fonts, in one line style (double outside, single inside)
-- [ ] The other TheDraw outline styles
+themd hides the Markdown syntax. You don't see `#`, `**` or backticks, only the result:
+headings in TheDraw or FIGlet fonts, lists, tables, code blocks and quotes, and an optional
+ANSI art frame around the page. All of it is plain text and ANSI colour codes, so it works
+in any terminal and over SSH.
+
+## What you get
+
+- Headings in TheDraw fonts (`.TDF`, with their own colours), FIGlet fonts, or bitmap
+  fonts made of block characters. Bitmap fonts can have gradients, a rainbow, outlines
+  and shadows.
+- 13 built-in themes, from the plain `default` to `bbs`, `space`, `80s` and `disco`. Pick
+  one with `-t`, or save your favourite with `--set-default`.
+- Frames around the document, like the ANSI borders of old FILE_ID.DIZ files. In a narrow
+  window themd picks a smaller frame or leaves it out.
+- Mermaid flowcharts, sequence, class and state diagrams, drawn as line art.
+- Themes of your own in a short TOML file. Pack a theme and its fonts into a `.themd` file
+  and pass it on; installing one runs no code.
+- SVG and HTML export, for a sharp screenshot of what you see in the terminal.
+- An ASCII mode for terminals without UTF-8. It switches on by itself when the locale is
+  not UTF-8, or you can ask for it with `--ascii`.
+
+<p align="center">
+  <img src="docs/screenshots/font-effects.png" width="640" alt="Three headings with bitmap font effects: a rainbow with a shadow, a gradient from white to red, and a hollow outline">
+</p>
 
 ## Install
 
@@ -33,14 +53,37 @@ macOS and Linux with Homebrew:
 brew install derFunk/tap/themd
 ```
 
-Or download a prebuilt binary for macOS, Linux or Windows from the
-[releases page](https://github.com/derFunk/themd/releases).
+macOS and Linux with the install script:
 
-From source, with Rust 1.88 or newer:
+```sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/derFunk/themd/releases/latest/download/themd-installer.sh | sh
+```
+
+Windows with PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/derFunk/themd/releases/latest/download/themd-installer.ps1 | iex"
+```
+
+You can also download a prebuilt binary from the
+[releases page](https://github.com/derFunk/themd/releases/latest), or build from source
+with Rust 1.88 or newer:
 
 ```sh
 cargo install --git https://github.com/derFunk/themd
 ```
+
+## Quick start
+
+```sh
+themd README.md               # open a file in the viewer
+themd -t space README.md      # with another theme
+themd --demo -t 80s           # try a theme on a demo page
+themd --set-default bbs       # use bbs from now on
+cat notes.md | themd          # read from stdin
+```
+
+Use the arrow keys or `j`/`k` to scroll, `n` to jump to the next heading and `q` to quit.
 
 ## Usage
 
@@ -50,17 +93,22 @@ cargo install --git https://github.com/derFunk/themd
 | `themd -t classic FILE.md` | Uses the *classic* theme |
 | `cat FILE.md \| themd` | Reads from stdin |
 | `themd -p FILE.md` | Prints instead of opening the viewer |
-| `themd --list-themes` | Lists the themes |
+| `themd -p -w 100 FILE.md` | Prints at a width of 100 columns |
+| `themd --list-themes` | Lists the built-in themes and your own |
 | `themd --set-default bbs` | Makes *bbs* the theme when you leave out `-t` |
+| `themd --demo -t bbs` | Shows a demo document, to try a theme |
 | `themd --fonts FONTS.TDF` | Shows every font in a TheDraw file |
 | `themd --no-frame FILE.md` | Leaves out the theme's frame |
-| `themd --demo -t bbs` | Shows a demo document, to try a theme |
+| `themd --ascii FILE.md` | Uses ASCII characters only |
 | `themd --format svg FILE.md > page.svg` | Prints as SVG (a sharp "screenshot") or `html` |
 | `themd --export-theme NAME` | Packs a theme and its fonts into `NAME.themd` |
 | `themd --check-theme FILE.themd` | Checks a theme package and shows what it holds |
 | `themd --install-theme FILE.themd` | Installs a theme package |
 
-### Keys
+When the output is not a terminal, for example in a pipe, themd prints instead of opening
+the viewer.
+
+### Keys in the viewer
 
 | Key | Action |
 |:--|:--|
@@ -74,27 +122,52 @@ cargo install --git https://github.com/derFunk/themd
 
 ## Themes
 
-Built-in themes (`themd --list-themes` shows them with your own):
+`themd --list-themes` shows the built-in themes and your own. On
+[themd.sh](https://themd.sh) you can preview and download themes that others shared, and
+upload your own.
 
-| Theme | Look |
-|---|---|
-| `default` | Your terminal's own colours, no frame |
-| `classic` | FIGlet headings |
-| `bbs` | TheDraw colour font, VGA colours, skull frame |
-| `space` | Ringed planet, rocket, astronaut and stars |
-| `alien` | Flying saucer, alien head, green craters |
-| `medieval` | Castle walls, shield, sword and helmet in gold and stone |
-| `ghosts` | Sheet ghosts, bats, moon, tombstone and pumpkin |
-| `jungle` | Step pyramid, Inca sun, gold step bands and vines |
-| `hacker` | Green terminal window in falling digits |
-| `grid` | Glowing nested neon lines |
-| `80s` | Synthwave sunset, palm tree, neon grid floor |
-| `90s` | Memphis squiggles, triangles and dots |
-| `disco` | Mirror ball, spotlights, notes and a rainbow dance floor |
+<table>
+  <tr>
+    <td width="33%"><img src="docs/screenshots/theme-space.png" alt="space theme"><br><code>space</code>: ringed planet, rocket, astronaut and stars</td>
+    <td width="33%"><img src="docs/screenshots/theme-medieval.png" alt="medieval theme"><br><code>medieval</code>: castle walls, shield, sword and helmet in gold and stone</td>
+    <td width="33%"><img src="docs/screenshots/theme-80s.png" alt="80s theme"><br><code>80s</code>: synthwave sunset, palm tree, neon grid floor</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/theme-alien.png" alt="alien theme"><br><code>alien</code>: flying saucer, alien head, green craters</td>
+    <td><img src="docs/screenshots/theme-ghosts.png" alt="ghosts theme"><br><code>ghosts</code>: sheet ghosts, bats, moon, tombstone and pumpkin</td>
+    <td><img src="docs/screenshots/theme-jungle.png" alt="jungle theme"><br><code>jungle</code>: step pyramid, Inca sun, gold step bands and vines</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/theme-hacker.png" alt="hacker theme"><br><code>hacker</code>: green terminal window in falling digits</td>
+    <td><img src="docs/screenshots/theme-grid.png" alt="grid theme"><br><code>grid</code>: glowing nested neon lines</td>
+    <td><img src="docs/screenshots/theme-90s.png" alt="90s theme"><br><code>90s</code>: Memphis squiggles, triangles and dots</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/theme-disco.png" alt="disco theme"><br><code>disco</code>: mirror ball, spotlights, notes and a rainbow dance floor</td>
+    <td><img src="docs/screenshots/theme-classic.png" alt="classic theme"><br><code>classic</code>: FIGlet headings</td>
+    <td><img src="docs/screenshots/theme-default.png" alt="default theme"><br><code>default</code>: your terminal's own colours, no frame</td>
+  </tr>
+</table>
 
-Each has a frame of the same name, which any theme can use.
+The `bbs` theme at the top of this page has a TheDraw colour font, the exact VGA colours
+and a skull frame. Every theme comes with a frame of the same name, and any theme can use
+any of these frames.
 
-Own themes go in `~/.config/themd/themes/<name>.toml`. A theme only needs the values it
+### Default theme
+
+Without `-t`, themd uses the theme in the `THEMD_THEME` variable. If that is not set
+either, it uses the default theme you saved with `--set-default`, and else `default`:
+
+```sh
+themd --set-default bbs        # saved in ~/.config/themd/config.toml
+themd --set-default default    # back to the standard look
+```
+
+`--set-default` takes the same names and paths as `-t`, and only saves a theme that loads.
+
+### Making your own theme
+
+Put your theme in `~/.config/themd/themes/<name>.toml`. It only needs the values it
 changes; everything else comes from the built-in `default` theme:
 
 ```toml
@@ -108,17 +181,30 @@ space_before = 2   # empty lines above the heading, on top of the usual one
 space_after = 1    # and below it
 ```
 
-> Font specs: `tdf:path/to/fonts.tdf` (add `#2` or `#Name` to pick a font in the file),
-> `tdf:builtin`, `figlet:standard`, `figlet:path/to/font.flf`, and `bitmap:half`,
-> `bitmap:quadrant`, `bitmap:braille`, `bitmap:full` (each with an optional `:bold`).
-> Add `:small` for a 3×5 font, three rows high: `bitmap:half:small`. Braille is only two
-> rows, but many terminals leave a gap between the rows that runs through the letters.
->
-> Bitmap fonts take colour effects, with palette colours as hex digits `0`-`f`:
-> `gradient=ecd5` (top to bottom), `rainbow=cebad9` (one colour per letter),
-> `outline=a`, `hollow` (outline only) and `shadow=1`, e.g. `bitmap:half:bold:gradient=fb9:shadow=1`.
+Then run `themd -t sunset README.md`.
 
-Code blocks get some room between their background and the code; set it in `[code]`:
+`fonts` is a fallback chain. themd uses the first font that can draw the whole heading
+within the width, and plain styled text when none can. These font specs work:
+
+| Spec | Font |
+|:--|:--|
+| `tdf:path/to/fonts.tdf` | A TheDraw font. Add `#2` or `#Name` to pick a font in the file |
+| `tdf:builtin` | The TheDraw font that comes with themd |
+| `figlet:standard`, `figlet:path/to/font.flf` | A FIGlet font |
+| `bitmap:half`, `bitmap:quadrant`, `bitmap:braille`, `bitmap:full` | A bitmap font drawn with block characters |
+
+Bitmap fonts take options, separated by colons:
+
+- `:bold` for thicker letters, and `:small` for a 3×5 font that is three rows high
+  (`bitmap:half:small`).
+- Colour effects, with palette colours written as hex digits `0`-`f`: `gradient=ecd5`
+  (top to bottom), `rainbow=cebad9` (one colour per letter), `outline=a`, `hollow`
+  (outline only) and `shadow=1`. For example `bitmap:half:bold:gradient=fb9:shadow=1`.
+
+Braille is only two rows high, but many terminals leave a gap between the rows that runs
+through the letters.
+
+Code blocks get some room between their background and the code. Set it in `[code]`:
 
 ```toml
 [code]
@@ -129,19 +215,7 @@ padding_y = 1   # empty rows above and below
 Colour fonts use the theme's 16-colour `palette`. The `bbs` theme uses the exact VGA
 colours; `default` uses your terminal's own colour scheme.
 
-See [`themes/default.toml`](themes/default.toml) for every setting.
-
-### Default theme
-
-Without `-t`, themd uses the theme in the `THEMD_THEME` variable. If that is not set
-either, it uses the default theme you saved with `--set-default`, and else `default`:
-
-```sh
-themd --set-default bbs        # saved in ~/.config/themd/config.toml
-themd --set-default default    # back to the standard look
-```
-
-`--set-default` takes the same names and paths as `-t`, and only saves a theme that loads.
+[`themes/default.toml`](themes/default.toml) lists every setting.
 
 ### Frames
 
@@ -177,7 +251,7 @@ author = "You"
 license = "CC0-1.0"
 ```
 
-See [`frames/`](frames) for the built-in frames.
+The built-in frames are in [`frames/`](frames).
 
 ### Sharing themes
 
@@ -191,9 +265,10 @@ relative to that folder:
   README.md, LICENSE
 ```
 
-`themd --export-theme sunset` packs a theme into `sunset.themd`. It copies every font file
-the theme uses into `fonts/` and every frame into `frames/`, rewrites the paths, and merges in the themes it extends (up
-to a built-in one). Others install it with `themd --install-theme sunset.themd`.
+`themd --export-theme sunset` packs the theme into `sunset.themd`. It copies every font
+file the theme uses into `fonts/` and every frame into `frames/`, rewrites the paths, and
+merges in the themes it extends, up to a built-in one. Others install it with
+`themd --install-theme sunset.themd`.
 
 Fonts are artwork with their own authors. Record who made each font and under which
 licence you may pass it on, and only share fonts you are allowed to share:
@@ -206,32 +281,19 @@ source = "https://example.com/sunset"
 license = "CC-BY-4.0"
 ```
 
-Installing a package runs nothing. themd only accepts theme, font, frame and text files,
-refuses links and paths outside the theme folder, limits sizes, refuses control characters
-(terminal escape codes) in text files, and checks that the theme loads from the package
-alone (fonts and frames inside it, `extends` only a built-in theme) before it is put in
-place. `--check-theme` runs the same checks without installing.
+Installing a package runs nothing. themd only accepts theme, font, frame and text files.
+It refuses links, paths outside the theme folder and control characters (terminal escape
+codes) in text files, and it limits sizes. Before the theme is put in place, themd checks
+that it loads from the package alone: fonts and frames inside it, and `extends` only a
+built-in theme. `--check-theme` runs the same checks without installing.
 
 `theme.toml` in a package records the package `format` (currently 1). A themd that only
-knows older formats refuses the package and asks for an update.
-
----
-
-#### Building
-
-```sh
-cargo build --release
-./target/release/themd README.md
-```
-
-##### License
-
-MIT, see [LICENSE](LICENSE).
+knows older formats refuses the package and asks you to update.
 
 ## Mermaid diagrams
 
-Code blocks marked `mermaid` are drawn as diagrams, with box-drawing characters (or plain
-ASCII with `--ascii`), in the theme's code block colours:
+themd draws code blocks marked `mermaid` as diagrams, with box-drawing characters in the
+theme's code block colours (or plain ASCII with `--ascii`):
 
 ````markdown
 ```mermaid
@@ -240,16 +302,21 @@ graph LR
 ```
 ````
 
-```
-┌──────────┐     ┌───────┐     ┌──────────┐
-│ Markdown │────►│ themd │────►│ Terminal │
-└──────────┘     └───────┘     └──────────┘
-```
+<p align="center">
+  <img src="docs/screenshots/mermaid.png" width="560" alt="A flowchart and a sequence diagram drawn with box-drawing characters in the grid theme">
+</p>
 
-Flowcharts, sequence, class and state diagrams work. Other kinds, diagrams with a
-mistake in them, and diagrams wider than the window stay code blocks, so nothing gets
-lost. The drawing comes from [mmdflux](https://github.com/kevinswiber/mmdflux).
-Build with `--no-default-features --features tui` to leave it out.
+Flowcharts, sequence, class and state diagrams work. Other kinds, diagrams with a mistake
+in them, and diagrams wider than the window stay code blocks, so you still see the source.
+The drawing comes from [mmdflux](https://github.com/kevinswiber/mmdflux). Build with
+`--no-default-features --features tui` to leave it out.
+
+## Building
+
+```sh
+cargo build --release
+./target/release/themd README.md
+```
 
 ## Development
 
@@ -277,3 +344,19 @@ cargo llvm-cov --summary-only          # test coverage (cargo install cargo-llvm
   is ever wider than the window. `PROPTEST_CASES=20000 cargo test --release --test properties`
   runs a longer search.
 - `tests/cli.rs` runs the binary with a clean environment and its own config folder.
+- The screenshots in `docs/screenshots/` come from `themd --format svg`, turned into PNG
+  with a headless browser.
+
+## Roadmap
+
+- [x] Tables, task lists, quotes and code blocks
+- [x] Mermaid diagrams as line art
+- [x] A default theme of your own (`--set-default`)
+- [x] TheDraw block and colour fonts
+- [x] TheDraw outline fonts, in one line style (double outside, single inside)
+- [ ] The other TheDraw outline styles
+
+## License
+
+MIT, see [LICENSE](LICENSE). Fonts and frames in themes you install may come with their
+own licences.
