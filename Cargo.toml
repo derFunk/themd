@@ -10,6 +10,8 @@ homepage = "https://themd.sh"
 readme = "README.md"
 keywords = ["markdown", "terminal", "viewer", "ascii-art", "figlet"]
 categories = ["command-line-utilities"]
+# Screenshots stay on GitHub (crates.io loads the README images from the repository).
+exclude = ["/docs", "/.github", "/dist-workspace.toml", "/clippy.toml", "/rustfmt.toml"]
 
 [features]
 default = ["tui", "mermaid", "publish"]
