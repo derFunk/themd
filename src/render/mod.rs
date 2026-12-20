@@ -389,10 +389,11 @@ pub fn art_lines(art: &Art, base: Style, palette: Option<&[Color; 16]>) -> Vec<L
             // One span per run of cells with the same style.
             let mut spans: Vec<Span<'static>> = Vec::new();
             let mut run = String::new();
-            let mut run_style = None;
+            let mut run_style: Option<Style> = None;
             for cell in cells {
-                // A blank cell looks the same in any style, so it joins the current run.
-                if cell.ch == ' ' && cell.bg.is_none() && run_style.is_some() {
+                // A blank cell looks the same in any foreground colour, so it joins the
+                // current run, unless that run has a background of its own to spill.
+                if cell.ch == ' ' && cell.bg.is_none() && run_style.is_some_and(|s| s.bg == base.bg) {
                     run.push(' ');
                     continue;
                 }
@@ -563,5 +564,21 @@ mod tests {
             render_plain("```\nabcdef\n```\n", 4),
             ["", " ab ", " cd ", " ef ", ""].map(|l| if l.is_empty() { "    " } else { l })
         );
+    }
+
+    #[test]
+    fn background_does_not_spill_into_blank_cells() {
+        let palette: [Color; 16] = std::array::from_fn(|i| Color::Indexed(u8::try_from(i).unwrap()));
+        let green = ArtCell {
+            ch: '$',
+            fg: Some(10),
+            bg: Some(2),
+        };
+        let art = Art {
+            lines: vec![vec![green, ArtCell::BLANK, ArtCell::BLANK, ArtCell::plain('x')]],
+        };
+        let line = art_lines(&art, Style::default(), Some(&palette)).pop().unwrap();
+        let spans: Vec<(&str, Option<Color>)> = line.spans.iter().map(|s| (s.content.as_ref(), s.style.bg)).collect();
+        assert_eq!(spans, [("$", Some(Color::Indexed(2))), ("  x", None)]);
     }
 }
