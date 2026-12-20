@@ -11,6 +11,7 @@
 //! [`export::svg`]. Built without default features, the library compiles to WebAssembly.
 //!
 //! The `mermaid` feature (on by default) draws ```` ```mermaid ```` code blocks as line art.
+//! The `publish` feature (on by default) uploads themes to the gallery on themd.sh.
 
 pub mod ansi;
 pub mod ansiart;
@@ -25,6 +26,8 @@ pub mod font;
 pub mod frame;
 pub mod markdown;
 pub mod preview;
+#[cfg(feature = "publish")]
+pub mod publish;
 pub mod render;
 pub mod theme;
 #[cfg(feature = "tui")]

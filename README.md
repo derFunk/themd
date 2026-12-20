@@ -37,6 +37,8 @@ in any terminal and over SSH.
 - Mermaid flowcharts, sequence, class and state diagrams, drawn as line art.
 - Themes of your own in a short TOML file. Pack a theme and its fonts into a `.themd` file
   and pass it on; installing one runs no code.
+- `--publish` uploads a theme to the gallery on [themd.sh](https://themd.sh), and later
+  versions of it, so a coding agent can make and update themes for you.
 - SVG and HTML export, for a sharp screenshot of what you see in the terminal.
 - An [ASCII mode](#ascii-mode) for terminals without UTF-8. It switches on by itself when
   the locale is not UTF-8, or you can ask for it with `--ascii`.
@@ -104,6 +106,7 @@ Use the arrow keys or `j`/`k` to scroll, `n` to jump to the next heading and `q`
 | `themd --export-theme NAME` | Packs a theme and its fonts into `NAME.themd` |
 | `themd --check-theme FILE.themd` | Checks a theme package and shows what it holds |
 | `themd --install-theme FILE.themd` | Installs a theme package |
+| `themd --publish NAME` | Uploads a theme to the gallery on themd.sh |
 
 When the output is not a terminal, for example in a pipe, themd prints instead of opening
 the viewer.
@@ -290,6 +293,25 @@ built-in theme. `--check-theme` runs the same checks without installing.
 `theme.toml` in a package records the package `format` (currently 1). A themd that only
 knows older formats refuses the package and asks you to update.
 
+### Publishing themes
+
+`themd --publish sunset` packs a theme and uploads it to the gallery on
+[themd.sh](https://themd.sh). It also takes a `.themd` file. It needs an API token,
+which you create under Profile on [themd.sh/settings](https://themd.sh/settings), in the
+`THEMD_TOKEN` variable:
+
+```sh
+export THEMD_TOKEN=themd_...
+themd --publish sunset
+```
+
+The gallery keeps one theme per account and name, so publishing a theme you already
+published adds a new version. Each upload needs a `version` in `theme.toml` that is a
+[semantic version](https://semver.org) higher than the last one (`1.0.0`, then `1.0.1` or
+`1.1.0`), and a recorded licence for every font and frame. Because themd checks this and
+prints the server's reason when an upload is refused, a coding agent can create, publish
+and update themes for you. `THEMD_SERVER` points it at another server, for testing.
+
 ## Mermaid diagrams
 
 themd draws code blocks marked `mermaid` as diagrams, with box-drawing characters in the
@@ -367,6 +389,8 @@ cargo llvm-cov --summary-only          # test coverage (cargo install cargo-llvm
 - The viewer and the binary sit behind the default `tui` feature. Without it the library
   has no terminal code and builds for WebAssembly:
   `cargo build --lib --no-default-features --target wasm32-unknown-unknown`.
+- `--publish` sits behind the default `publish` feature, which adds the HTTPS client
+  (ureq with rustls).
 - `tests/snapshots.rs` renders `tests/fixtures/sample.md` with every built-in theme at several
   widths. After a change you meant to make, check the diff and update the files in
   `tests/snapshots/` with `INSTA_UPDATE=always cargo test --test snapshots`
@@ -383,6 +407,7 @@ cargo llvm-cov --summary-only          # test coverage (cargo install cargo-llvm
 - [x] Tables, task lists, quotes and code blocks
 - [x] Mermaid diagrams as line art
 - [x] A default theme of your own (`--set-default`)
+- [x] Publish themes to the gallery from the command line (`--publish`)
 - [x] TheDraw block and colour fonts
 - [x] TheDraw outline fonts, in one line style (double outside, single inside)
 - [ ] The other TheDraw outline styles
