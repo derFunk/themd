@@ -375,6 +375,49 @@ diagrams switch to `+`, `-`, `|` and `*`, and typographic characters are folded:
   <img src="docs/screenshots/ascii-mermaid.png" width="560" alt="A flowchart and a sequence diagram drawn with plus signs, dashes and pipes in ASCII mode">
 </p>
 
+## Use as a library
+
+themd is also a Rust library, so other terminal programs can print Markdown with themd
+themes, such as release notes or a README pane in a TUI. Turn off the default features,
+which only add the `themd` command and its viewer:
+
+```sh
+cargo add themd --no-default-features --features mermaid
+```
+
+```rust
+let renderer = themd::Renderer::builder()
+    .theme("bbs")   // built-in themes: themd::builtin_themes()
+    .width(72)
+    .build()?;
+print!("{}", renderer.render_ansi("# Release notes\n\n- Faster\n- Shinier"));
+```
+
+`Renderer` turns Markdown into ANSI text (`render_ansi`), ratatui lines for your own
+widgets (`render_lines`), HTML (`render_html`) or SVG (`render_svg`). The theme can be
+
+- a built-in theme: `.theme("bbs")`, which reads nothing from the disk,
+- found like `themd -t` finds it, including the user's own themes:
+  `.theme_lookup(Env::from_process(), "mine")`,
+- a `.themd` package from memory, for example a download from themd.sh:
+  `.theme_package(bytes)`.
+
+`.frame(false)`, `.color(false)` and `.ascii(true)` work like `--no-frame`,
+`--color never` and `--ascii`. The library reads no environment variables on its own:
+`themd::env::Env` has `no_color` and `utf8` if you want to follow `NO_COLOR` and the locale.
+`set_width` lays the document out again after the terminal was resized.
+
+`render_lines` returns `ratatui::text::Line` from the ratatui version themd uses, which
+themd re-exports as `themd::ratatui`. Two examples show both uses:
+
+```sh
+cargo run --example print_ansi -- bbs
+cargo run --example ratatui_paragraph
+```
+
+The API docs are on [docs.rs/themd](https://docs.rs/themd). Without default features the
+library has no terminal code and also builds for WebAssembly.
+
 ## Building
 
 ```sh
@@ -391,8 +434,11 @@ cargo test                             # unit, snapshot, CLI and property tests
 cargo llvm-cov --summary-only          # test coverage (cargo install cargo-llvm-cov)
 ```
 
-- The code is a library (`src/lib.rs`) with a thin binary (`src/main.rs`). Environment
-  variables are read once into `env::Env` and passed in, so tests never depend on your setup.
+- The code is a library (`src/lib.rs`) with a thin binary (`src/main.rs`). Its public API
+  is `Renderer` in `src/renderer.rs` and the documented modules; modules marked
+  `#[doc(hidden)]` serve the binary and may change at any time.
+- Environment variables are read once into `env::Env` and passed in, so tests never depend
+  on your setup.
 - Fonts, frames and themes are read through `files::Files`: `Disk`, or `Memory` for a
   package. `bundle::read` checks a package from its bytes and `Package::theme` loads it
   without touching the disk; `preview::demo` and `export::svg`/`export::html` turn it into a
@@ -430,6 +476,7 @@ What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 - [x] Publish themes to the gallery from the command line (`--publish`)
 - [x] TheDraw block and colour fonts
 - [x] TheDraw outline fonts, in one line style (double outside, single inside)
+- [x] A library API for other programs (`themd::Renderer`)
 - [ ] The other TheDraw outline styles
 
 ## License

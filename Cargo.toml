@@ -3,13 +3,13 @@ name = "themd"
 version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
-description = "Markdown viewer for the terminal with big BBS-style headings and shareable themes"
+description = "Markdown viewer and rendering library for the terminal, with big BBS-style headings, shareable themes and ratatui output"
 license = "MIT"
 repository = "https://github.com/derFunk/themd"
 homepage = "https://themd.sh"
 readme = "README.md"
-keywords = ["markdown", "terminal", "viewer", "ascii-art", "figlet"]
-categories = ["command-line-utilities"]
+keywords = ["markdown", "terminal", "ratatui", "figlet", "ansi"]
+categories = ["command-line-utilities", "command-line-interface", "text-processing", "rendering"]
 # Screenshots stay on GitHub (crates.io loads the README images from the repository).
 exclude = ["/docs", "/.github", "/dist-workspace.toml", "/clippy.toml", "/rustfmt.toml"]
 
@@ -22,6 +22,13 @@ tui = ["dep:clap", "ratatui/crossterm"]
 mermaid = ["dep:mmdflux"]
 # themd --publish: uploads a theme to the gallery on themd.sh over HTTPS.
 publish = ["tui", "dep:ureq", "dep:serde_json"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[[example]]
+name = "ratatui_paragraph"
+required-features = ["tui"]
 
 [[bin]]
 name = "themd"
@@ -61,7 +68,7 @@ unsafe_code = "forbid"
 pedantic = { level = "warn", priority = -1 }
 # Style flags (bold, italic, …) are plain bools on purpose.
 struct_excessive_bools = "allow"
-# A binary with anyhow errors: these docs would only say "returns an error".
+# Errors are explained on the error types (themd::Error, anyhow for the lower-level modules).
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"
 must_use_candidate = "allow"

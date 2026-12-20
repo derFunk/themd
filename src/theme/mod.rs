@@ -153,6 +153,11 @@ pub fn load_package(files: &dyn Files, dir: &Path, ascii: bool) -> Result<Theme>
     resolve::resolve(file, None, ascii, files).context("invalid theme")
 }
 
+/// Names of the built-in themes, in the order `themd --list-themes` shows them.
+pub fn builtin_names() -> impl Iterator<Item = &'static str> {
+    locate::BUILTIN.iter().map(|(name, _)| *name)
+}
+
 /// Loads a theme by name (own themes first, then built-in) or by path to a `.toml` file.
 pub fn load(env: &Env, name: &str, ascii: bool) -> Result<Theme> {
     let (value, dir) = locate::load_value(env, name, 0)?;
