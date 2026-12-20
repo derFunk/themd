@@ -333,8 +333,10 @@ jobs:
     with:
       plan: ${{ needs.plan.outputs.val }}
     secrets: inherit
-    # publish jobs get escalated permissions
+    # publish jobs get escalated permissions. Listing permissions sets every other one to
+    # none, and publish-crate.yml checks out the code, so it needs contents: read too.
     permissions:
+      "contents": "read"
       "id-token": "write"
       "packages": "write"
 
