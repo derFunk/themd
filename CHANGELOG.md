@@ -10,6 +10,8 @@ version on the GitHub release page.
 
 ## Unreleased
 
+## [0.2.0] - 2026-12-20
+
 ### Added
 
 - `--publish NAME` uploads a theme to the gallery on [themd.sh](https://themd.sh).
@@ -24,8 +26,8 @@ version on the GitHub release page.
 - Code blocks marked `mermaid` are drawn as line art: flowcharts, sequence, class and
   state diagrams. Other diagrams, broken ones and ones wider than the window stay
   code blocks.
-- Install with winget on Windows (`winget install derFunk.themd`) and from crates.io
-  (`cargo install themd`).
+- Install from crates.io with `cargo install themd`, and on Windows with
+  `winget install derFunk.themd` once Microsoft has accepted the package.
 
 ### Changed
 
@@ -33,6 +35,11 @@ version on the GitHub release page.
 - Mermaid diagrams and `--publish` sit behind the default features `mermaid` and
   `publish`. `--no-default-features --features tui` builds without them.
 - The README has screenshots of every built-in theme.
+
+### Fixed
+
+- A background colour in a frame or font no longer spills into the blank cells after
+  it. A frame with a green banknote used to colour the whole top row.
 
 ## [0.1.0] - 2026-12-19
 
@@ -47,4 +54,5 @@ First release.
 - SVG and HTML export with `--format`, and an ASCII mode for terminals without UTF-8.
 - Install with Homebrew, the install scripts or a prebuilt binary.
 
+[0.2.0]: https://github.com/derFunk/themd/releases/tag/v0.2.0
 [0.1.0]: https://github.com/derFunk/themd/releases/tag/v0.1.0
