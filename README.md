@@ -302,9 +302,10 @@ knows older formats refuses the package and asks you to update.
 ### Publishing themes
 
 `themd --publish sunset` packs a theme and uploads it to the gallery on
-[themd.sh](https://themd.sh). It also takes a `.themd` file. It needs an API token,
-which you create under Profile on [themd.sh/settings](https://themd.sh/settings), in the
-`THEMD_TOKEN` variable:
+[themd.sh](https://themd.sh). It also takes a `.themd` file. It needs an API token in the
+`THEMD_TOKEN` variable. Sign in on [themd.sh/settings](https://themd.sh/settings) and click
+Create token: the site makes a random token of 64 characters that starts with `themd_`
+and shows it once.
 
 ```sh
 export THEMD_TOKEN=themd_...
