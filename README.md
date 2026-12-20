@@ -38,8 +38,8 @@ in any terminal and over SSH.
 - Themes of your own in a short TOML file. Pack a theme and its fonts into a `.themd` file
   and pass it on; installing one runs no code.
 - SVG and HTML export, for a sharp screenshot of what you see in the terminal.
-- An ASCII mode for terminals without UTF-8. It switches on by itself when the locale is
-  not UTF-8, or you can ask for it with `--ascii`.
+- An [ASCII mode](#ascii-mode) for terminals without UTF-8. It switches on by itself when
+  the locale is not UTF-8, or you can ask for it with `--ascii`.
 
 <p align="center">
   <img src="docs/screenshots/font-effects.png" width="640" alt="Three headings with bitmap font effects: a rainbow with a shadow, a gradient from white to red, and a hollow outline">
@@ -310,6 +310,37 @@ Flowcharts, sequence, class and state diagrams work. Other kinds, diagrams with 
 in them, and diagrams wider than the window stay code blocks, so you still see the source.
 The drawing comes from [mmdflux](https://github.com/kevinswiber/mmdflux). Build with
 `--no-default-features --features tui` to leave it out.
+
+## ASCII mode
+
+For terminals that can't show UTF-8, themd has an ASCII mode that uses nothing but plain
+ASCII characters. It switches on by itself when the locale is
+not UTF-8, and `--ascii` turns it on by hand:
+
+```sh
+themd --ascii README.md
+```
+
+Colours stay as they are. Headings use only the FIGlet fonts from the theme's list, and
+fall back to the standard FIGlet font when the list has none, so they stay big. A frame
+is only drawn if it is made of ASCII characters. Tables, lists, quotes and Mermaid
+diagrams switch to `+`, `-`, `|` and `*`, and typographic characters are folded:
+`–` becomes `-` and `ä` becomes `ae`.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/demo-bbs.png" alt="The demo page in the bbs theme with UTF-8: TheDraw colour headings and a skull frame"></td>
+    <td width="50%"><img src="docs/screenshots/ascii-bbs.png" alt="The same demo page with --ascii: FIGlet headings, ASCII bullets and table borders, no frame"></td>
+  </tr>
+  <tr>
+    <td>UTF-8: <code>themd --demo -t bbs</code></td>
+    <td>ASCII: <code>themd --demo -t bbs --ascii</code></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/ascii-mermaid.png" width="560" alt="A flowchart and a sequence diagram drawn with plus signs, dashes and pipes in ASCII mode">
+</p>
 
 ## Building
 
