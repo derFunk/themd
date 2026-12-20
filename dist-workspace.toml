@@ -25,5 +25,6 @@ publish-jobs = ["homebrew", "./publish-crate"]
 post-announce-jobs = ["./publish-winget"]
 # release.yml is edited by hand: dist 0.34.0 writes `uses: $/.github/...` for custom jobs
 # instead of `./.github/...` (fixed in 1.0). After `dist generate`, put the `./` back.
+# Also keep `"contents": "read"` in the permissions of custom-publish-crate.
 # Drop this once dist is updated.
 allow-dirty = ["ci"]
