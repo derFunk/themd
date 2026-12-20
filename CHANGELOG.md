@@ -10,6 +10,21 @@ version on the GitHub release page.
 
 ## Unreleased
 
+### Added
+
+- `themd::Renderer`, an API for using themd as a library in other programs. Build it
+  with a theme and a width, then call `render_ansi`, `render_lines` (ratatui lines),
+  `render_html` or `render_svg`. Themes can be built-in, found like `themd -t` finds
+  them, or a `.themd` package in memory. Errors have their own type, `themd::Error`.
+- `themd::ratatui` re-exports the ratatui version that `render_lines` uses.
+- Examples: `print_ansi` and `ratatui_paragraph`.
+
+### Changed
+
+- Modules that only serve the `themd` command (fonts, frames, viewer, config, publishing)
+  are hidden from the API docs and may change in any version.
+- crates.io keywords and categories now also cover the library.
+
 ## [0.2.0] - 2026-12-20
 
 ### Added
