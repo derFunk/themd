@@ -1,0 +1,35 @@
+# Opens a pull request at microsoft/winget-pkgs for a new release, so `winget install
+# derFunk.themd` gets the new version.
+#
+# dist calls this after the release is announced (post-announce-jobs in
+# dist-workspace.toml). It is not triggered by the release itself: dist creates the
+# release with GITHUB_TOKEN, and events from that token start no other workflows.
+#
+# Needs:
+# - derFunk.themd in winget-pkgs already (the first version is submitted by hand,
+#   for example with `komac new`); this job only updates it.
+# - A fork of microsoft/winget-pkgs under derFunk.
+# - The secret WINGET_TOKEN: a classic personal access token with the public_repo scope.
+name: Publish to winget
+
+on:
+  workflow_call:
+    inputs:
+      plan:
+        description: The dist plan (dist-manifest.json) of the release
+        required: true
+        type: string
+
+jobs:
+  winget:
+    # Prereleases stay out of winget.
+    if: ${{ !fromJson(inputs.plan).announcement_is_prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: vedantmgoyal9/winget-releaser@b7370d4d152efdce803a26cc6ca9eee58cb2ad54 # v2
+        with:
+          identifier: derFunk.themd
+          release-tag: ${{ fromJson(inputs.plan).announcement_tag }}
+          # Only the Windows zip; winget installs themd.exe from it as a portable app.
+          installers-regex: '-pc-windows-msvc\.zip$'
+          token: ${{ secrets.WINGET_TOKEN }}
