@@ -7,7 +7,9 @@
 #
 # Needs:
 # - derFunk.themd in winget-pkgs already (the first version is submitted by hand,
-#   for example with `komac new`); this job only updates it.
+#   for example with `komac new`); this job only updates it. Until the package is
+#   in, the job skips itself with a notice instead of failing the release run.
+#   Once it is in, rerun this job of the last release run to catch up.
 # - A fork of microsoft/winget-pkgs under derFunk.
 # - The secret WINGET_TOKEN: a classic personal access token with the public_repo scope.
 name: Publish to winget
@@ -26,7 +28,19 @@ jobs:
     if: ${{ !fromJson(inputs.plan).announcement_is_prerelease }}
     runs-on: ubuntu-latest
     steps:
-      - uses: vedantmgoyal9/winget-releaser@b7370d4d152efdce803a26cc6ca9eee58cb2ad54 # v2
+      - name: Check that derFunk.themd is in winget-pkgs
+        id: package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api repos/microsoft/winget-pkgs/contents/manifests/d/derFunk/themd --silent; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=winget skipped::derFunk.themd is not in microsoft/winget-pkgs yet. Once the first submission is merged, rerun this job."
+          fi
+      - if: steps.package.outputs.exists == 'true'
+        uses: vedantmgoyal9/winget-releaser@b7370d4d152efdce803a26cc6ca9eee58cb2ad54 # v2
         with:
           identifier: derFunk.themd
           release-tag: ${{ fromJson(inputs.plan).announcement_tag }}
