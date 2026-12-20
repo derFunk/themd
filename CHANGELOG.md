@@ -1,0 +1,50 @@
+# Changelog
+
+All notable changes to themd. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and themd uses
+[semantic versions](https://semver.org).
+
+New changes go under "Unreleased". When a version is released, that heading becomes
+the version number and date. The release workflow puts the section for the tagged
+version on the GitHub release page.
+
+## Unreleased
+
+### Added
+
+- `--publish NAME` uploads a theme to the gallery on [themd.sh](https://themd.sh).
+  It takes a theme name, a folder or a `.themd` file. Publishing a theme you already
+  published adds a new version. It needs an API token from
+  [themd.sh/settings](https://themd.sh/settings) in `THEMD_TOKEN`, a semantic
+  `version` in `theme.toml` that is higher than the last one, and a licence for every
+  font and frame. When the gallery refuses an upload, themd prints the reason and the
+  published version, so a coding agent can fix `theme.toml` and try again.
+- `--set-default THEME` saves your default theme in `~/.config/themd/config.toml`.
+  `-t` and `THEMD_THEME` still win over it.
+- Code blocks marked `mermaid` are drawn as line art: flowcharts, sequence, class and
+  state diagrams. Other diagrams, broken ones and ones wider than the window stay
+  code blocks.
+- Install with winget on Windows (`winget install derFunk.themd`) and from crates.io
+  (`cargo install themd`).
+
+### Changed
+
+- themd needs Rust 1.88 or newer to build.
+- Mermaid diagrams and `--publish` sit behind the default features `mermaid` and
+  `publish`. `--no-default-features --features tui` builds without them.
+- The README has screenshots of every built-in theme.
+
+## [0.1.0] - 2026-12-19
+
+First release.
+
+- Markdown in the terminal without the markup, in a scrolling viewer or printed
+  with `-p`.
+- Headings in TheDraw fonts (block, colour and outline in one line style), FIGlet
+  fonts and bitmap fonts with gradients, outlines and shadows.
+- 13 built-in themes and themes of your own in TOML, with frames around the page.
+- Theme packages: `--export-theme`, `--install-theme` and `--check-theme`.
+- SVG and HTML export with `--format`, and an ASCII mode for terminals without UTF-8.
+- Install with Homebrew, the install scripts or a prebuilt binary.
+
+[0.1.0]: https://github.com/derFunk/themd/releases/tag/v0.1.0
