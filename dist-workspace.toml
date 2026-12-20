@@ -20,7 +20,7 @@ install-updater = false
 # A GitHub repo to push Homebrew formulas to
 tap = "derFunk/homebrew-tap"
 # Publish jobs to run in CI
-publish-jobs = ["homebrew"]
+publish-jobs = ["homebrew", "./publish-crate"]
 # Jobs to run after the release is announced (.github/workflows/publish-winget.yml)
 post-announce-jobs = ["./publish-winget"]
 # release.yml is edited by hand: dist 0.34.0 writes `uses: $/.github/...` for custom jobs
