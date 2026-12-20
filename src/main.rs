@@ -1,4 +1,4 @@
-use themd::{ansi, bundle, env::Env, export, markdown, preview, render, theme, viewer};
+use themd::{ansi, bundle, config, env::Env, export, markdown, preview, render, theme, viewer};
 
 use std::{
     fs,
@@ -34,9 +34,15 @@ struct Cli {
     file: Option<PathBuf>,
 
     /// Theme: a built-in name, a theme in ~/.config/themd/themes, or a path to a .toml file
-    /// or theme folder
-    #[arg(short, long, env = "THEMD_THEME", default_value = "default")]
-    theme: String,
+    /// or theme folder. Without it: THEMD_THEME, else the default set with --set-default,
+    /// else "default"
+    #[allow(clippy::doc_markdown)] // the comment is the --help text
+    #[arg(short, long, env = "THEMD_THEME")]
+    theme: Option<String>,
+
+    /// Make THEME the default theme (saved in ~/.config/themd/config.toml), and exit
+    #[arg(long, value_name = "THEME", conflicts_with_all = ["install_theme", "export_theme", "check_theme"])]
+    set_default: Option<String>,
 
     /// Print the rendered document instead of opening the viewer
     /// (automatic when the output is not a terminal)
@@ -111,6 +117,9 @@ fn main() -> Result<()> {
         return Ok(());
     }
 
+    if let Some(name) = &cli.set_default {
+        return set_default(&env, name);
+    }
     if let Some(package) = &cli.check_theme {
         return check_theme(package);
     }
@@ -128,7 +137,15 @@ fn main() -> Result<()> {
         return Ok(());
     }
 
-    let theme = theme::load(&env, &cli.theme, cli.ascii || !env.utf8)?;
+    let (theme_name, saved_in) = theme_name(&cli, &env)?;
+    let theme = theme::load(&env, &theme_name, cli.ascii || !env.utf8).with_context(|| match &saved_in {
+        // A theme deleted after --set-default: say where the name comes from.
+        Some(path) => format!(
+            "cannot load the default theme '{theme_name}' from {}. Pick another one with themd --set-default NAME",
+            path.display()
+        ),
+        None => format!("cannot load theme '{theme_name}'"),
+    })?;
     let stdout_is_terminal = io::stdout().is_terminal();
     let no_color = env.no_color;
 
@@ -189,6 +206,38 @@ fn main() -> Result<()> {
             })
         }
     }
+}
+
+/// `-t` or `THEMD_THEME`, else the default from config.toml, else "default". Also returns
+/// the config file when the name comes from there.
+fn theme_name(cli: &Cli, env: &Env) -> Result<(String, Option<PathBuf>)> {
+    // An empty THEMD_THEME counts as not set.
+    if let Some(name) = cli.theme.as_deref().filter(|n| !n.trim().is_empty()) {
+        return Ok((name.to_string(), None));
+    }
+    if let Some(path) = &env.config_file
+        && let Some(name) = config::read(path)?.theme
+    {
+        return Ok((name, Some(path.clone())));
+    }
+    Ok(("default".into(), None))
+}
+
+fn set_default(env: &Env, name: &str) -> Result<()> {
+    let path = env
+        .config_file
+        .clone()
+        .context("cannot find the config folder: set HOME or XDG_CONFIG_HOME")?;
+    let reference = config::theme_reference(name);
+    let reference = reference.to_string_lossy();
+    // Only a theme that loads becomes the default.
+    theme::load(env, &reference, false).with_context(|| format!("'{name}' cannot be the default theme"))?;
+    config::set_theme(&path, &reference)?;
+    println!("Default theme is now '{reference}' (saved in {}).", path.display());
+    if std::env::var_os("THEMD_THEME").is_some_and(|v| !v.is_empty()) {
+        eprintln!("Note: THEMD_THEME is set in your environment and wins over this default.");
+    }
+    Ok(())
 }
 
 fn check_theme(path: &Path) -> Result<()> {

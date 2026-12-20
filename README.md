@@ -19,6 +19,8 @@ themd README.md
   - automatic when the locale is not UTF-8
   - or with `--ascii`
 - [x] Tables, task lists, quotes and code blocks
+- [x] Mermaid diagrams as line art (flowchart, sequence, class and state)
+- [x] A default theme of your own (`--set-default`)
 - [x] TheDraw block and colour fonts
 - [x] TheDraw outline fonts, in one line style (double outside, single inside)
 - [ ] The other TheDraw outline styles
@@ -34,7 +36,7 @@ brew install derFunk/tap/themd
 Or download a prebuilt binary for macOS, Linux or Windows from the
 [releases page](https://github.com/derFunk/themd/releases).
 
-From source, with Rust 1.85 or newer:
+From source, with Rust 1.88 or newer:
 
 ```sh
 cargo install --git https://github.com/derFunk/themd
@@ -49,6 +51,7 @@ cargo install --git https://github.com/derFunk/themd
 | `cat FILE.md \| themd` | Reads from stdin |
 | `themd -p FILE.md` | Prints instead of opening the viewer |
 | `themd --list-themes` | Lists the themes |
+| `themd --set-default bbs` | Makes *bbs* the theme when you leave out `-t` |
 | `themd --fonts FONTS.TDF` | Shows every font in a TheDraw file |
 | `themd --no-frame FILE.md` | Leaves out the theme's frame |
 | `themd --demo -t bbs` | Shows a demo document, to try a theme |
@@ -127,6 +130,18 @@ Colour fonts use the theme's 16-colour `palette`. The `bbs` theme uses the exact
 colours; `default` uses your terminal's own colour scheme.
 
 See [`themes/default.toml`](themes/default.toml) for every setting.
+
+### Default theme
+
+Without `-t`, themd uses the theme in the `THEMD_THEME` variable. If that is not set
+either, it uses the default theme you saved with `--set-default`, and else `default`:
+
+```sh
+themd --set-default bbs        # saved in ~/.config/themd/config.toml
+themd --set-default default    # back to the standard look
+```
+
+`--set-default` takes the same names and paths as `-t`, and only saves a theme that loads.
 
 ### Frames
 
@@ -212,6 +227,29 @@ cargo build --release
 ##### License
 
 MIT, see [LICENSE](LICENSE).
+
+## Mermaid diagrams
+
+Code blocks marked `mermaid` are drawn as diagrams, with box-drawing characters (or plain
+ASCII with `--ascii`), in the theme's code block colours:
+
+````markdown
+```mermaid
+graph LR
+  A[Markdown] --> B[themd] --> C[Terminal]
+```
+````
+
+```
+┌──────────┐     ┌───────┐     ┌──────────┐
+│ Markdown │────►│ themd │────►│ Terminal │
+└──────────┘     └───────┘     └──────────┘
+```
+
+Flowcharts, sequence, class and state diagrams work. Other kinds, diagrams with a
+mistake in them, and diagrams wider than the window stay code blocks, so nothing gets
+lost. The drawing comes from [mmdflux](https://github.com/kevinswiber/mmdflux).
+Build with `--no-default-features --features tui` to leave it out.
 
 ## Development
 

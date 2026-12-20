@@ -9,10 +9,15 @@
 //! Theme packages (`.themd`) can be checked and rendered in memory, without a disk or a
 //! terminal: [`bundle::read`], then [`bundle::Package::theme`], [`preview::demo`] and
 //! [`export::svg`]. Built without default features, the library compiles to WebAssembly.
+//!
+//! The `mermaid` feature (on by default) draws ```` ```mermaid ```` code blocks as line art.
 
 pub mod ansi;
 pub mod ansiart;
 pub mod bundle;
+pub mod config;
+#[cfg(feature = "mermaid")]
+pub mod diagram;
 pub mod env;
 pub mod export;
 pub mod files;

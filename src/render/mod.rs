@@ -260,6 +260,12 @@ impl Renderer<'_> {
     }
 
     fn code(&self, lang: Option<&str>, text: &str, width: usize) -> Vec<Line<'static>> {
+        #[cfg(feature = "mermaid")]
+        if lang.is_some_and(|l| l.eq_ignore_ascii_case("mermaid"))
+            && let Some(lines) = self.diagram(text, width)
+        {
+            return lines;
+        }
         let style = self.theme.styles.code_block;
         // The theme's padding, less in narrow windows: at least a third stays for the code.
         let side_width = self.theme.code_padding.min(width.saturating_sub(1) / 3);
@@ -295,6 +301,29 @@ impl Renderer<'_> {
         }
         out.extend(std::iter::repeat_with(blank).take(self.theme.code_padding_y));
         out
+    }
+
+    #[cfg(feature = "mermaid")]
+    /// A Mermaid diagram as line art in a code block, or `None` (then the source is shown)
+    /// when it cannot be drawn or is wider than the window.
+    fn diagram(&self, src: &str, width: usize) -> Option<Vec<Line<'static>>> {
+        let art = crate::diagram::mermaid(src, self.theme.ascii)?;
+        let art_width = art.iter().map(|l| l.width()).max()?;
+        if art_width > width {
+            return None;
+        }
+        let style = self.theme.styles.code_block;
+        let side_width = self.theme.code_padding.min((width - art_width) / 2);
+        let side = " ".repeat(side_width);
+        let inner = width - 2 * side_width;
+        let blank = || Line::from(Span::styled(" ".repeat(width), style));
+        let mut out: Vec<Line<'static>> = std::iter::repeat_with(blank).take(self.theme.code_padding_y).collect();
+        out.extend(
+            art.iter()
+                .map(|line| Line::from(Span::styled(format!("{side}{}{side}", pad(line, inner)), style))),
+        );
+        out.extend(std::iter::repeat_with(blank).take(self.theme.code_padding_y));
+        Some(out)
     }
 
     fn list(&self, start: Option<u64>, items: &[ListItem], width: usize, base: Style) -> Vec<Line<'static>> {
@@ -494,6 +523,35 @@ mod tests {
     fn narrow_table_is_stacked() {
         let lines = render_plain("| Name | Size |\n|---|---|\n| a.md | 3 |\n| b.md | 12 |\n", 8);
         assert_eq!(lines, ["Name:", "a.md", "Size: 3", "", "Name:", "b.md", "Size: 12"]);
+    }
+
+    #[cfg(feature = "mermaid")]
+    #[test]
+    fn mermaid_blocks_become_diagrams() {
+        let src = "```mermaid\ngraph LR\n  A-->B\n```\n";
+        let lines = render_plain(src, 20);
+        assert_eq!(
+            lines,
+            [
+                "                    ",
+                "  ┌───┐    ┌───┐    ",
+                "  │ A │───►│ B │    ",
+                "  └───┘    └───┘    ",
+                "                    ",
+            ]
+        );
+        // Too narrow for the diagram: the source, as a code block.
+        let narrow = render_plain(src, 10);
+        assert!(narrow.iter().any(|l| l.contains("A-->")), "{narrow:?}");
+        // A diagram mmdflux cannot draw: the source too.
+        let pie = render_plain("```mermaid\npie\n  \"a\" : 1\n```\n", 30);
+        assert!(
+            pie.iter().any(|l| l.contains("mermaid")) && pie.iter().any(|l| l.contains("pie")),
+            "{pie:?}"
+        );
+        // Other languages are untouched.
+        let sh = render_plain("```sh\ngraph LR\n```\n", 30);
+        assert!(sh.iter().any(|l| l.contains("graph LR")), "{sh:?}");
     }
 
     #[test]

@@ -20,10 +20,10 @@ impl FigletFont {
             FIGfont::standard()
         } else {
             let mut path = PathBuf::from(arg);
-            if path.is_relative() {
-                if let Some(dir) = base_dir {
-                    path = dir.join(path);
-                }
+            if path.is_relative()
+                && let Some(dir) = base_dir
+            {
+                path = dir.join(path);
             }
             let src = files::read_string(files, &path).with_context(|| format!("cannot load FIGlet font '{arg}'"))?;
             FIGfont::from_content(&src)

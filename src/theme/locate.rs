@@ -29,24 +29,24 @@ pub(super) const BUILTIN: &[(&str, &str)] = &[
 /// Names of all themes that `load` can find, with where they come from.
 pub fn available(env: &Env) -> Vec<String> {
     let mut themes: Vec<String> = BUILTIN.iter().map(|(name, _)| format!("{name}  (built-in)")).collect();
-    if let Some(dir) = &env.themes_dir {
-        if let Ok(entries) = fs::read_dir(dir) {
-            let mut own: Vec<String> = entries
-                .flatten()
-                .map(|e| e.path())
-                .filter_map(|p| {
-                    if p.join(THEME_FILE).is_file() {
-                        Some(format!("{}  ({}/)", p.file_name()?.to_string_lossy(), p.display()))
-                    } else if p.extension().is_some_and(|x| x == "toml") {
-                        Some(format!("{}  ({})", p.file_stem()?.to_string_lossy(), p.display()))
-                    } else {
-                        None
-                    }
-                })
-                .collect();
-            own.sort();
-            themes.extend(own);
-        }
+    if let Some(dir) = &env.themes_dir
+        && let Ok(entries) = fs::read_dir(dir)
+    {
+        let mut own: Vec<String> = entries
+            .flatten()
+            .map(|e| e.path())
+            .filter_map(|p| {
+                if p.join(THEME_FILE).is_file() {
+                    Some(format!("{}  ({}/)", p.file_name()?.to_string_lossy(), p.display()))
+                } else if p.extension().is_some_and(|x| x == "toml") {
+                    Some(format!("{}  ({})", p.file_stem()?.to_string_lossy(), p.display()))
+                } else {
+                    None
+                }
+            })
+            .collect();
+        own.sort();
+        themes.extend(own);
     }
     themes
 }
@@ -220,10 +220,10 @@ fn absolutize_fonts(value: &mut toml::Value, dir: Option<&Path>, home: Option<&P
         }
     }
     for spec in frame_specs_mut(value) {
-        if let FrameSpec::File(file) = FrameSpec::from(spec.as_str()) {
-            if let Some(full) = full(&file) {
-                *spec = full.display().to_string();
-            }
+        if let FrameSpec::File(file) = FrameSpec::from(spec.as_str())
+            && let Some(full) = full(&file)
+        {
+            *spec = full.display().to_string();
         }
     }
 }
