@@ -154,10 +154,10 @@ pub fn read_fonts(file: &str, base_dir: Option<&Path>, files: &dyn Files) -> Res
         return parse(BUILTIN).context("built-in TDF font");
     }
     let mut path = PathBuf::from(file);
-    if path.is_relative() {
-        if let Some(dir) = base_dir {
-            path = dir.join(path);
-        }
+    if path.is_relative()
+        && let Some(dir) = base_dir
+    {
+        path = dir.join(path);
     }
     let bytes = files
         .read(&path)

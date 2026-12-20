@@ -193,3 +193,57 @@ fn font_samples() {
     let missing = stderr(&run(themd(dir.path()).args(["--fonts", "fonts/themd.tdf#9"])));
     assert!(missing.contains("no font '9'"), "{missing}");
 }
+
+#[test]
+fn default_theme_from_set_default() {
+    let dir = tempfile::tempdir().unwrap();
+    let page = |cmd: &mut Command| stdout(&run(cmd.args(["-w", "80", "--color", "always", SAMPLE])));
+    let plain = page(&mut themd(dir.path()));
+    let bbs = page(themd(dir.path()).args(["-t", "bbs"]));
+    assert_ne!(plain, bbs);
+
+    let said = stdout(&run(themd(dir.path()).args(["--set-default", "bbs"])));
+    assert!(said.contains("Default theme is now 'bbs'"), "{said}");
+    let config = std::fs::read_to_string(dir.path().join("themd/config.toml")).unwrap();
+    assert!(config.contains("theme = \"bbs\""), "{config}");
+    assert_eq!(page(&mut themd(dir.path())), bbs, "the saved default is used");
+
+    // -t and THEMD_THEME still win over the saved default.
+    let space = page(themd(dir.path()).args(["-t", "space"]));
+    assert_ne!(space, bbs);
+    assert_eq!(page(themd(dir.path()).env("THEMD_THEME", "space")), space);
+    assert_eq!(
+        page(themd(dir.path()).env("THEMD_THEME", "")),
+        bbs,
+        "an empty THEMD_THEME is not set"
+    );
+
+    // A theme that does not load is refused and the old default stays.
+    let err = stderr(&run(themd(dir.path()).args(["--set-default", "nope"])));
+    assert!(err.contains("'nope' cannot be the default theme"), "{err}");
+    assert_eq!(page(&mut themd(dir.path())), bbs);
+
+    // Back to the standard look.
+    stdout(&run(themd(dir.path()).args(["--set-default", "default"])));
+    assert_eq!(page(&mut themd(dir.path())), plain);
+}
+
+#[test]
+fn default_theme_errors_name_the_config_file() {
+    let dir = tempfile::tempdir().unwrap();
+    let theme = dir.path().join("mine.toml");
+    std::fs::write(&theme, "name = \"mine\"\n").unwrap();
+    stdout(&run(themd(dir.path()).args(["--set-default", theme.to_str().unwrap()])));
+    std::fs::remove_file(&theme).unwrap();
+    let err = stderr(&run(themd(dir.path()).args(["-w", "80", SAMPLE])));
+    assert!(
+        err.contains("cannot load the default theme") && err.contains("config.toml"),
+        "{err}"
+    );
+    // -t still works.
+    stdout(&run(themd(dir.path()).args(["-t", "classic", "-w", "80", SAMPLE])));
+
+    std::fs::write(dir.path().join("themd/config.toml"), "theme = [").unwrap();
+    let err = stderr(&run(themd(dir.path()).args(["-w", "80", SAMPLE])));
+    assert!(err.contains("not valid TOML"), "{err}");
+}

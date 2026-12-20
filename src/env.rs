@@ -10,6 +10,8 @@ pub struct Env {
     pub home: Option<PathBuf>,
     /// The folder for own themes: `$XDG_CONFIG_HOME/themd/themes` or `~/.config/themd/themes`.
     pub themes_dir: Option<PathBuf>,
+    /// The settings file, next to the themes folder: `.../themd/config.toml`.
+    pub config_file: Option<PathBuf>,
     /// `NO_COLOR` is set to something.
     pub no_color: bool,
     /// The locale allows UTF-8 output.
@@ -30,7 +32,8 @@ impl Env {
             .map(PathBuf::from)
             .or_else(|| home.as_ref().map(|h| h.join(".config")));
         Self {
-            themes_dir: config.map(|c| c.join("themd").join("themes")),
+            themes_dir: config.as_ref().map(|c| c.join("themd").join("themes")),
+            config_file: config.map(|c| c.join("themd").join("config.toml")),
             home,
             no_color: set("NO_COLOR").is_some(),
             utf8: locale_is_utf8(&set),
@@ -71,11 +74,13 @@ mod tests {
     fn config_folder() {
         let e = env(&[("HOME", "/home/a")]);
         assert_eq!(e.themes_dir, Some(PathBuf::from("/home/a/.config/themd/themes")));
+        assert_eq!(e.config_file, Some(PathBuf::from("/home/a/.config/themd/config.toml")));
         let e = env(&[("HOME", "/home/a"), ("XDG_CONFIG_HOME", "/cfg")]);
         assert_eq!(e.themes_dir, Some(PathBuf::from("/cfg/themd/themes")));
         let e = env(&[("HOME", "/home/a"), ("XDG_CONFIG_HOME", "")]);
         assert_eq!(e.themes_dir, Some(PathBuf::from("/home/a/.config/themd/themes")));
         assert_eq!(env(&[]).themes_dir, None);
+        assert_eq!(env(&[]).config_file, None);
     }
 
     #[test]

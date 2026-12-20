@@ -79,10 +79,10 @@ impl App {
         loop {
             terminal.draw(|frame| self.draw(frame))?;
             // Resize events need no handling: the next draw lays the text out again.
-            if let Event::Key(key) = event::read()? {
-                if self.handle_key(key) == Flow::Quit {
-                    return Ok(());
-                }
+            if let Event::Key(key) = event::read()?
+                && self.handle_key(key) == Flow::Quit
+            {
+                return Ok(());
             }
         }
     }

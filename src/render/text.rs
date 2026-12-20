@@ -156,11 +156,11 @@ pub(super) fn pieces(s: &str) -> Vec<(bool, &str)> {
     let mut kind: Option<bool> = None;
     for (i, c) in s.char_indices() {
         let is_space = c.is_whitespace();
-        if let Some(previous) = kind {
-            if previous != is_space {
-                out.push((previous, &s[start..i]));
-                start = i;
-            }
+        if let Some(previous) = kind
+            && previous != is_space
+        {
+            out.push((previous, &s[start..i]));
+            start = i;
         }
         kind = Some(is_space);
     }
