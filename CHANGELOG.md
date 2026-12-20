@@ -10,6 +10,8 @@ version on the GitHub release page.
 
 ## Unreleased
 
+## [0.3.0] - 2026-12-20
+
 ### Added
 
 - `themd::Renderer`, an API for using themd as a library in other programs. Build it
@@ -69,5 +71,6 @@ First release.
 - SVG and HTML export with `--format`, and an ASCII mode for terminals without UTF-8.
 - Install with Homebrew, the install scripts or a prebuilt binary.
 
+[0.3.0]: https://github.com/derFunk/themd/releases/tag/v0.3.0
 [0.2.0]: https://github.com/derFunk/themd/releases/tag/v0.2.0
 [0.1.0]: https://github.com/derFunk/themd/releases/tag/v0.1.0
