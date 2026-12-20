@@ -415,6 +415,10 @@ cargo llvm-cov --summary-only          # test coverage (cargo install cargo-llvm
 - The screenshots in `docs/screenshots/` come from `themd --format svg`, turned into PNG
   with a headless browser.
 
+## Changes
+
+What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+
 ## Roadmap
 
 - [x] Tables, task lists, quotes and code blocks
