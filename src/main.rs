@@ -102,6 +102,15 @@ struct Cli {
     #[arg(long, value_name = "FILE", conflicts_with_all = ["install_theme", "export_theme"])]
     check_theme: Option<PathBuf>,
 
+    /// Upload a theme to the gallery on themd.sh, and exit. THEME is a .themd file, or a theme
+    /// that is packed first like with --export-theme. Needs an API token from
+    /// https://themd.sh/settings in THEMD_TOKEN, and a version in theme.toml that is higher
+    /// than the last published one
+    #[cfg(feature = "publish")]
+    #[allow(clippy::doc_markdown)] // the comment is the --help text
+    #[arg(long, value_name = "THEME", conflicts_with_all = ["install_theme", "export_theme", "check_theme", "set_default"])]
+    publish: Option<String>,
+
     /// Let --export-theme and --install-theme replace an existing file or theme
     #[arg(long)]
     force: bool,
@@ -119,6 +128,10 @@ fn main() -> Result<()> {
 
     if let Some(name) = &cli.set_default {
         return set_default(&env, name);
+    }
+    #[cfg(feature = "publish")]
+    if let Some(name) = &cli.publish {
+        return publish(&env, name);
     }
     if let Some(package) = &cli.check_theme {
         return check_theme(package);
@@ -285,6 +298,57 @@ fn check_theme(path: &Path) -> Result<()> {
     if !unlicensed.is_empty() {
         eprintln!("warning: no licence recorded for {}", unlicensed.join(", "));
     }
+    Ok(())
+}
+
+/// Packs `name` unless it already is a .themd file, checks it, and uploads it.
+#[cfg(feature = "publish")]
+fn publish(env: &Env, name: &str) -> Result<()> {
+    use themd::publish;
+    let token = std::env::var("THEMD_TOKEN").unwrap_or_default();
+    let token = token.trim();
+    if token.is_empty() {
+        bail!(
+            "set THEMD_TOKEN to an API token. Create one at {}/settings",
+            publish::DEFAULT_SERVER
+        );
+    }
+    let server = std::env::var("THEMD_SERVER")
+        .ok()
+        .filter(|s| !s.trim().is_empty())
+        .unwrap_or_else(|| publish::DEFAULT_SERVER.to_string());
+
+    let path = Path::new(name);
+    let is_package = path.extension().is_some_and(|e| e == bundle::EXTENSION) && path.is_file();
+    let bytes = if is_package {
+        fs::read(path).with_context(|| format!("cannot open {}", path.display()))?
+    } else {
+        let temp = std::env::temp_dir().join(format!("themd-publish-{}.{}", std::process::id(), bundle::EXTENSION));
+        let packed = bundle::export(env, name, Some(&temp), true).and_then(|exported| {
+            fs::read(&exported.path).with_context(|| format!("cannot read {}", exported.path.display()))
+        });
+        let _ = fs::remove_file(&temp);
+        packed?
+    };
+    let package = bundle::read(&bytes).with_context(|| format!("'{name}' is not a usable theme package"))?;
+    publish::check(&package).with_context(|| format!("cannot publish '{}'", package.name))?;
+    println!(
+        "Publishing '{}' version {} to {server} ...",
+        package.name,
+        package.info.version.trim()
+    );
+    let published =
+        publish::upload(&server, token, &bytes).with_context(|| format!("cannot publish '{}'", package.name))?;
+    let what = if published.created {
+        "Published new theme"
+    } else {
+        "Published new version of"
+    };
+    println!(
+        "{what} '{}' {} by {}",
+        published.name, published.version, published.owner
+    );
+    println!("{}", published.url);
     Ok(())
 }
 

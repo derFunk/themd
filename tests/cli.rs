@@ -247,3 +247,106 @@ fn default_theme_errors_name_the_config_file() {
     let err = stderr(&run(themd(dir.path()).args(["-w", "80", SAMPLE])));
     assert!(err.contains("not valid TOML"), "{err}");
 }
+
+/// A one-request HTTP server on a free local port: answers with `status` and `body`, and
+/// returns what it received (request line, headers and body).
+#[cfg(feature = "publish")]
+fn fake_gallery(status: u16, body: &'static str) -> (String, std::thread::JoinHandle<String>) {
+    use std::io::{BufRead, BufReader, Read};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    let handle = std::thread::spawn(move || {
+        let (mut stream, _) = listener.accept().unwrap();
+        let mut reader = BufReader::new(stream.try_clone().unwrap());
+        let mut head = String::new();
+        let mut length = 0;
+        loop {
+            let mut line = String::new();
+            reader.read_line(&mut line).unwrap();
+            if let Some(value) = line.to_ascii_lowercase().strip_prefix("content-length:") {
+                length = value.trim().parse().unwrap();
+            }
+            if line == "\r\n" {
+                break;
+            }
+            head.push_str(&line);
+        }
+        let mut payload = vec![0; length];
+        reader.read_exact(&mut payload).unwrap();
+        write!(
+            stream,
+            "HTTP/1.1 {status} X\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{body}",
+            body.len()
+        )
+        .unwrap();
+        format!(
+            "{head}\n{} bytes, gzip: {}",
+            payload.len(),
+            payload.starts_with(&[0x1f, 0x8b])
+        )
+    });
+    (url, handle)
+}
+
+#[cfg(feature = "publish")]
+#[test]
+fn publish_uploads_a_theme_folder() {
+    let dir = tempfile::tempdir().unwrap();
+    let theme = dir.path().join("neon");
+    std::fs::create_dir_all(&theme).unwrap();
+    std::fs::write(
+        theme.join("theme.toml"),
+        "name = \"neon\"\nversion = \"1.0.0\"\nextends = \"bbs\"\n",
+    )
+    .unwrap();
+
+    let (url, server) = fake_gallery(
+        201,
+        r#"{"id":"abc","name":"neon","owner":"tester","version":"1.0.0","created":true,"url":"https://themd.sh/themes/abc/neon"}"#,
+    );
+    let out = stdout(&run(themd(dir.path())
+        .env("THEMD_TOKEN", "themd_secret")
+        .env("THEMD_SERVER", &url)
+        .args(["--publish", theme.to_str().unwrap()])));
+    assert!(out.contains("Published new theme 'neon' 1.0.0 by tester"), "{out}");
+    assert!(out.contains("https://themd.sh/themes/abc/neon"), "{out}");
+    let request = server.join().unwrap();
+    assert!(request.starts_with("POST /api/themes HTTP/1.1"), "{request}");
+    assert!(
+        request
+            .to_ascii_lowercase()
+            .contains("authorization: bearer themd_secret"),
+        "{request}"
+    );
+    assert!(request.contains("gzip: true"), "{request}");
+}
+
+#[cfg(feature = "publish")]
+#[test]
+fn publish_explains_refusals() {
+    let dir = tempfile::tempdir().unwrap();
+    let theme = dir.path().join("neon.toml");
+    std::fs::write(&theme, "name = \"neon\"\nversion = \"1.0.0\"\nextends = \"bbs\"\n").unwrap();
+    let path = theme.to_str().unwrap();
+
+    let no_token = stderr(&run(themd(dir.path()).args(["--publish", path])));
+    assert!(no_token.contains("set THEMD_TOKEN"), "{no_token}");
+
+    let (url, server) = fake_gallery(
+        409,
+        r#"{"error":"Version 1.0.0 is not higher than the current version 1.0.0.","current_version":"1.0.0"}"#,
+    );
+    let refused = stderr(&run(themd(dir.path())
+        .env("THEMD_TOKEN", "themd_secret")
+        .env("THEMD_SERVER", &url)
+        .args(["--publish", path])));
+    server.join().unwrap();
+    assert!(refused.contains("not higher than the current version"), "{refused}");
+    assert!(refused.contains("published version: 1.0.0"), "{refused}");
+
+    std::fs::write(&theme, "name = \"neon\"\nextends = \"bbs\"\n").unwrap();
+    let unversioned = stderr(&run(themd(dir.path())
+        .env("THEMD_TOKEN", "x")
+        .args(["--publish", path])));
+    assert!(unversioned.contains("needs a version"), "{unversioned}");
+}

@@ -12,12 +12,14 @@ keywords = ["markdown", "terminal", "viewer", "ascii-art", "figlet"]
 categories = ["command-line-utilities"]
 
 [features]
-default = ["tui", "mermaid"]
+default = ["tui", "mermaid", "publish"]
 # The terminal viewer and the themd binary. Without it the library has no terminal code
 # and builds for WebAssembly (cargo build --lib --no-default-features --target wasm32-unknown-unknown).
 tui = ["dep:clap", "ratatui/crossterm"]
 # ```mermaid code blocks drawn as line art. Without it they stay code blocks.
 mermaid = ["dep:mmdflux"]
+# themd --publish: uploads a theme to the gallery on themd.sh over HTTPS.
+publish = ["tui", "dep:ureq", "dep:serde_json"]
 
 [[bin]]
 name = "themd"
@@ -34,9 +36,12 @@ mmdflux = { version = "2.6.1", default-features = false, optional = true }
 pulldown-cmark = { version = "0.12", default-features = false }
 ratatui = { version = "0.29", default-features = false }
 serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1.0.157", optional = true }
 tar = { version = "0.4", default-features = false }
 toml = "0.8"
 unicode-width = "0.2"
+# HTTPS with rustls (aws-lc-rs) and the Mozilla root certificates, no system libraries.
+ureq = { version = "3", default-features = false, features = ["rustls"], optional = true }
 
 [profile.release]
 lto = true
