@@ -62,7 +62,13 @@ macOS and Linux with the install script:
 curl --proto '=https' --tlsv1.2 -LsSf https://github.com/derFunk/themd/releases/latest/download/themd-installer.sh | sh
 ```
 
-Windows with PowerShell:
+Windows with winget:
+
+```powershell
+winget install derFunk.themd
+```
+
+Windows with the install script, in PowerShell:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -c "irm https://github.com/derFunk/themd/releases/latest/download/themd-installer.ps1 | iex"
@@ -400,6 +406,11 @@ cargo llvm-cov --summary-only          # test coverage (cargo install cargo-llvm
   is ever wider than the window. `PROPTEST_CASES=20000 cargo test --release --test properties`
   runs a longer search.
 - `tests/cli.rs` runs the binary with a clean environment and its own config folder.
+- Releases are built by [dist](https://axodotdev.github.io/cargo-dist/) from a version tag.
+  After the release, `.github/workflows/publish-winget.yml` opens a pull request at
+  `microsoft/winget-pkgs` for the new version. It needs a fork of `winget-pkgs` under the
+  repository owner and a classic token with the `public_repo` scope in the secret
+  `WINGET_TOKEN`.
 - The screenshots in `docs/screenshots/` come from `themd --format svg`, turned into PNG
   with a headless browser.
 
