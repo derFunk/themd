@@ -1,6 +1,7 @@
 # themd
 
 [![Release](https://github.com/derFunk/themd/actions/workflows/release.yml/badge.svg)](https://github.com/derFunk/themd/actions/workflows/release.yml)
+[![crates.io](https://img.shields.io/crates/v/themd?logo=rust)](https://crates.io/crates/themd)
 [![Latest release](https://img.shields.io/github/v/release/derFunk/themd?sort=semver)](https://github.com/derFunk/themd/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/derFunk/themd/total)](https://github.com/derFunk/themd/releases)
 [![Homebrew](https://img.shields.io/badge/homebrew-derFunk%2Ftap-FBB040?logo=homebrew&logoColor=white)](https://github.com/derFunk/homebrew-tap)
@@ -68,11 +69,11 @@ powershell -ExecutionPolicy Bypass -c "irm https://github.com/derFunk/themd/rele
 ```
 
 You can also download a prebuilt binary from the
-[releases page](https://github.com/derFunk/themd/releases/latest), or build from source
-with Rust 1.88 or newer:
+[releases page](https://github.com/derFunk/themd/releases/latest), or build it from
+[crates.io](https://crates.io/crates/themd) with Rust 1.88 or newer:
 
 ```sh
-cargo install --git https://github.com/derFunk/themd
+cargo install themd
 ```
 
 ## Quick start

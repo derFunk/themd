@@ -1,0 +1,31 @@
+# Publishes the crate to crates.io. dist calls this from release.yml after the
+# GitHub Release is up (publish-jobs = ["./publish-crate"] in dist-workspace.toml).
+# Auth is crates.io trusted publishing: no token secret, GitHub's OIDC token is
+# exchanged for a short-lived crates.io token.
+name: Publish to crates.io
+
+on:
+  workflow_call:
+    inputs:
+      plan:
+        required: true
+        type: string
+
+jobs:
+  publish:
+    runs-on: ubuntu-22.04
+    # Prereleases stay off crates.io.
+    if: ${{ !fromJson(inputs.plan).announcement_is_prerelease }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - run: cargo publish --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
