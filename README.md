@@ -20,7 +20,8 @@ themd README.md
   - or with `--ascii`
 - [x] Tables, task lists, quotes and code blocks
 - [x] TheDraw block and colour fonts
-- [ ] TheDraw outline styles
+- [x] TheDraw outline fonts, in one line style (double outside, single inside)
+- [ ] The other TheDraw outline styles
 
 ## Install
 
