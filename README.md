@@ -68,6 +68,9 @@ Windows with winget:
 winget install derFunk.themd
 ```
 
+The winget package is waiting for review at Microsoft. Until it is in, use the install
+script below.
+
 Windows with the install script, in PowerShell:
 
 ```powershell
